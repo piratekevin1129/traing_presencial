@@ -249,12 +249,61 @@ function registrarUsuario2(new_id){
 
 function registrarUsuarioFinal(){
     unsetLoader()
+    
     openModalAlert({
         status:'success',
         title:'¡Éxito!',
         text:"El usuario se ha guardado correctamente",
-        action:'reloadPage'
+        action:'confirmEnviarCorreo'
     });
+}
+
+function confirmEnviarCorreo(){//singular
+    closeModalAlert()
+    openModalConfirm({
+        title:'Enviar correo',
+        text:'¿Desea enviar un correo electrónico al usuario para notificar el registro?',
+        actionok:'enviarCorreo',
+        actionok:'reloadPage'
+    })
+}
+
+function enviarCorreo(){
+    closeModalConfirm()
+    setLoader()
+    //obtener documentos o documento
+    var docs = []
+    docs.push(getE('numero-documento-txt').value)
+    $.ajax({
+        method: 'POST',
+        url: base+'api/controllers/mail-v2.php?action=registerUsers',
+        data:{
+            datos:JSON.stringify(docs)
+        },
+        success: function(response){
+            var response_data = JSON.parse(response)
+            if(response_data.status=='success'){
+                openModalAlert({
+                    status:'success',
+                    title:'¡Éxito!',
+                    text:"El correo se ha enviado correctamente",
+                    action:'reloadPage'
+                });
+            }else{
+                unsetLoader()
+                openModalAlert({
+                    status:'warning',
+                    title:'¡Algo salió mal!',
+                    text:"No se pudo enviar el correo"
+                });
+            }
+        },
+        error: function(xhr, status, error) {
+            unsetLoader()
+            console.log("Error de servidor");
+            console.log(xhr);
+        }
+    })
 }
 
 ////////////////////////////////////////

@@ -1,0 +1,211 @@
+#confirm{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0,0,0,0.3);
+}
+#confirm-dialog{
+    width: 400px;
+    max-width: 100%;
+    max-width: calc(100% - 20px);
+    height: auto;
+    padding: 30px;
+    max-height: 100%;
+    border-radius: 8px;
+    background-color: var(--blanco);
+    box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.3);
+}
+.confirm-icon{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.confirm-icon div{
+    width: 40px;
+    height: 40px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    mask-size: 100% 100%;
+    mask-position: center;
+}
+#confirm .confirm-icon > div{
+    background-color: var(--azul);
+    mask-image: url(images/warning-icon.svg);
+}
+
+/****************************/
+
+#confirm-alert-title{
+    font-family: var(--fontbold);
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 20px 0px;
+    color: var(--azul);
+}
+
+#confirm-alert-text{
+    font-family: var(--fontregular);
+    font-size: 1rem;
+    color: var(--azul);
+    text-align: center;
+    margin-bottom: 30px;
+}
+#confirm-alert-text span{
+    font-family: var(--fontbold);
+}
+
+.confirm-botones-col{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.confirm-botones-col button{
+    position: relative;
+    cursor: pointer;
+    justify-content: center;
+    width: fit-content;
+    padding: 7px 20px;
+    margin: 0px auto;
+    height: auto;
+    border-radius: 4px;
+    overflow: hidden;
+    gap: 10px;
+    box-shadow: 0px 2px 7px -2px rgba(0,0,0,0.5);
+}
+
+.confirm-botones-col button::after{
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 0%;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    background-color: rgba(255,255,255,0.3);
+    opacity: 0;
+    transition: width 0.25s, height 0.25s, opacity 0.15s;
+}
+.confirm-botones-col button span{
+    font-family: var(--fontmedium);
+    font-size: 1rem;
+    
+}
+.confirm-botones-col button div{
+    width: 18px;
+    height: 18px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+.confirm-botones-col button:hover::after{
+    width: 200px;
+    height: 200px;
+    opacity: 1;
+}
+
+#confirm-ok-btn{
+    background-color: var(--verde);
+}
+#confirm-ok-btn span{
+    color: var(--blanco);
+}
+#confirm-ok-btn div{
+    background-image: url(images/ok-icon.svg);
+}
+#confirm-ko-btn{
+    background-color: var(--cleargray);
+}
+#confirm-ko-btn span{
+    color: var(--traing);
+}
+#confirm-ko-btn div{
+    background-image: url(images/ko-icon.svg);
+}
+/**************************/
+
+.confirm-off{
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: visibility 0.45s;
+}
+.confirm-on{
+    visibility: visible;
+    transition: visibility 0s;
+}
+
+.confirm-on #confirm-dialog{
+    animation: animacion-confirm-on 0.45s 1 forwards,
+                animation-confirm-on2 0.45s 1 forwards;
+}
+@keyframes animacion-confirm-on{
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+@keyframes animation-confirm-on2{
+    0%{
+        transform: scale(0.7);
+        animation-timing-function: ease-in;
+    }
+    50%{
+        transform: scale(1.1);
+        animation-timing-function: ease-out;
+    }
+    75%{
+        transform: scale(0.9);
+        animation-timing-function: ease-in;
+    }
+    87%{
+        transform: scale(1.05);
+        animation-timing-function: ease-out;
+    }
+    93%{
+        transform: scale(0.95);
+        animation-timing-function: ease-in;
+    }
+    96%,100%{
+        transform: scale(1);
+    }
+}
+
+.confirm-off #confirm-dialog{
+    animation: animacion-confirm-off 0.45s 1 forwards,
+                animation-confirm-off2 0.45s 1 forwards;
+}
+@keyframes animacion-confirm-off{
+    0%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+    }
+}
+@keyframes animation-confirm-off2{
+    0%{
+        transform: scale(1);
+        animation-timing-function: ease-in;
+    }
+    50%{
+        transform: scale(1.1);
+        animation-timing-function: ease-out;
+    }
+    100%{
+        transform: scale(0.7);
+    }
+}

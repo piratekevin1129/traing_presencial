@@ -1,5 +1,6 @@
 <?php
 require('../env.php');
+$apiKey = '';
 
 $teachers_file = file_get_contents('../../data/db/teachers.json');
 $teachers_file_data = json_decode($teachers_file,true);
@@ -16,7 +17,7 @@ if(isset($_GET['action'])){
     if($action=='agendarFacilitador'){
         if(isset($_POST['datos'])){
             $errors = array();
-            $eventos_data = json_decode($_POST['datos']);
+            $eventos_data = json_decode($_POST['datos'],true);
             $calendarios = array();
 
             $teachers_ids = array_column($teachers_file_data, 'id');
@@ -58,18 +59,17 @@ if(isset($_GET['action'])){
                         $ics .= "DESCRIPTION:" . $descripcion . "\r\n";
 
                         $ubicacion = '';
-                        $aula_id = $ch['aula'];
                         $headquarters_ids = array_column($headquarters_file_data, 'id');
-                        $headquarters_ind = array_search((int)$ch['sede'], $headquarters_ids);
+                        $headquarters_ind = array_search((int)$ch['dir']['sede'], $headquarters_ids);
                         if($headquarters_ind!==false){
                             $headquarters_data = $headquarters_file_data[$headquarters_ind];
                             $ubicacion.=$headquarters_data['direccion']." (".$headquarters_data['departamento']." - ".$headquarters_data['ciudad']."). ";
                         }
                         $rooms_ids = array_column($rooms_file_data, 'id');
-                        $rooms_ind = array_search((int)$ch['aula'], $rooms_ids);
+                        $rooms_ind = array_search((int)$ch['dir']['aula'], $rooms_ids);
                         if($rooms_ind!==false){
                             $rooms_data = $rooms_file_data[$rooms_ind];
-                            $ubicacion.=" ".$rooms_data['nombre'].", ".$rooms_data['extra'];
+                            $ubicacion.=$rooms_data['nombre'].", ".$rooms_data['extra'];
                         }
 
                         $ics .= "LOCATION:$ubicacion\r\n";
@@ -79,7 +79,7 @@ if(isset($_GET['action'])){
                     $ics .= "END:VCALENDAR\r\n";
 
                     //preparar correo
-                    $ics_64 = base64_encode($ics);
+                    /*$ics_64 = base64_encode($ics);
 
                     $contents = [
                         "personalizations" => [
@@ -99,7 +99,7 @@ if(isset($_GET['action'])){
                         "content" => [
                             [
                                 "type" => "text/html",
-                                "value" => "Usted ha sido asignado para dar la charla en los siguientes eventos. Por favor descargue el archivo adjunto e impórtelo a su calendario para conocer toda la información"
+                                "value" => "<p>Usted ha sido asignado para dar la charla en los siguientes eventos. <br>Por favor descargue el archivo adjunto e impórtelo a su calendario para conocer toda la información</p>"
                             ]
                         ],
                         "attachments" => [
@@ -128,30 +128,42 @@ if(isset($_GET['action'])){
                     ]);
 
                     // Ejecutar la petición
-                    $response = curl_exec($ch);
-                    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-                    $curlError = curl_error($ch);
+                    $response = curl_exec($service);
+                    $httpCode = curl_getinfo($service, CURLINFO_HTTP_CODE);
+                    $curlError = curl_error($service);
 
                     // Cerrar la sesión de cURL
-                    curl_close($ch);
+                    curl_close($service);
 
                     // Manejar la respuesta
                     if ($curlError) {
-                        exit('{"status":"error","data":"'.$curlError.'"}');
+                        array_push($errors,"Error enviando el correo del facilitador:".$evento['f']." = ".$curlError);
                     } else {
                         // SendGrid responde con códigos 200 al 299 en caso de éxito (típicamente 202 Accepted)
                         if ($httpCode >= 200 && $httpCode < 300) {
-                            exit('{"status":"success","data":"'.$httpCode.'"}');
+                            //bien
                         } else {
-                            exit('{"status":"error","data":{"http":"'.$httpCode.'","response":"'.$response.'"}}');
+                            array_push($errors,"No se pudo enviar el correo a ".$evento['f']." (".$httpCode.")(".$response.")");
                         }
-                    }
+                    }*/
 
+                    if(file_put_contents($path.'api/source/evento_'.$evento['f'].'.ics',$ics)){
+                       //bien 
+                    }else{
+                        array_push($errors,"error guardando el archivo ics");
+                    }
                 }else{
                     array_push($errors,'Este facilitador no se encontró: '.$evento['f']);
                 }
             }
 
+            if(count($errors)==0){
+                exit('{"status":"success","data":"Se han enviado todos los correos"}');
+            }else{
+                exit('{"status":"error","data":'.json_encode($errors).'}');
+            }
+        }else{
+            exit('{"status":"error","data":"No hay datos"}');
         }
     }
 }else{

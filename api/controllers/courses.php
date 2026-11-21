@@ -133,7 +133,13 @@ if(isset($_GET['action'])){
             $hora1 = $charla_data['hora'];
             $horario = $charla_data['horario'];
             if($horario=='pm'){
-                $hora1+=12;
+                if($hora1<12){
+                    $hora1+=12;
+                }
+            }else{
+                if($hora1==12){
+                    $hora1 = 0;
+                }
             }
             $hora = $hora1;
             if($hora1<10){
@@ -216,7 +222,13 @@ if(isset($_GET['action'])){
             $hora1 = $charla_data['hora'];
             $horario = $charla_data['horario'];
             if($horario=='pm'){
-                $hora1+=12;
+                if($hora1<12){
+                    $hora1+=12;
+                }
+            }else{
+                if($hora1==12){
+                    $hora1 = 0;
+                }
             }
             $hora = $hora1;
             if($hora1<10){

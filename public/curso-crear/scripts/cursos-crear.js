@@ -334,24 +334,25 @@ function guardarCurso4(){
 var facilitadores_charla = []
 
 function enviarCorreoFacilitadores(){
+    facilitadores_charla = []
+    setLoader()
     for(i = 0;i<charlas_data.length;i++){
         var f_id = charlas_data[i].facilitador
         var f_ind = -1
 
         var sede_ind = findSede(charlas_data[i].sede)
         var aula_ind = findAula(charlas_data[i].aula)
-        var sede_data = []
-        var aula_data = []
         var dir = {sede:0,aula:0}
         var dat = {a:0,m:0,d:0,h:0,i:0,s:"00"}
         var det = {a:0,m:0,d:0,h:0,i:0,s:"00"}
 
-        if(sede_ind==-1||aula_ind==-1){
-            sede_data = sedes_data[sede_ind]
-            aula_data = aulas_data[aula_ind]
-            dir.sede = sede_data.id
-            dir.aula = aula_data.id
+        if(sede_ind!=-1){
+            dir.sede = sedes_data[sede_ind].id
         }
+        if(aula_ind!=-1){
+            dir.aula = aulas_data[aula_ind].id
+        }
+        
         var ano = charlas_data[i].ano
         dat.a = String(ano)
 
@@ -371,7 +372,13 @@ function enviarCorreoFacilitadores(){
         
         var hora = charlas_data[i].hora
         if(charlas_data[i].horario=='pm'){
-            hora+=12
+            if(hora<12){
+                hora+=12
+            }
+        }else{
+            if(hora==12){
+                hora = 0
+            }
         }
         var h = String(hora)
         if(hora<10){
@@ -448,10 +455,36 @@ function enviarCorreoFacilitadores(){
 
     $.ajax({
         method: 'POST',
-        action: base+'api/controllers/mail.php?action=agendarFacilitador',
+        url: base+'api/controllers/calendar.php?action=agendarFacilitador',
         data:{
             datos:JSON.stringify(facilitadores_charla)
         },
+        success: function(response){
+            var response_data = JSON.parse(response)
+            if(response_data.status=='success'){
+                openModalAlert({
+                    status:'success',
+                    title:'Envío exitoso',
+                    text:'Se han enviado los respectivos correos a los facilitadores'
+                })
+            }else{
+                openModalAlert({
+                    status:'warning',
+                    title:'Algo salió mal',
+                    text:'No se pudo enviar el correo a los facilitadores'
+                })
+                console.log(response_data)
+            }
+            unsetLoader()
+        },
+        error: function(xhr, status, error){
+            unsetLoader()
+            openModalAlert({
+                status:'warning',
+                title:'Algo salió mal',
+                text:'Ocurrió un error tratando de enviar el correo a los facilitadores'
+            })
+        }
     })
-    //console.log(facilitadores_charla)
+    console.log(facilitadores_charla)
 }

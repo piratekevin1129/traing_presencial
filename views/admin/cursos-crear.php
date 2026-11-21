@@ -371,8 +371,8 @@
                     <div class="hr"></div>
 
                     <div class="col-right">
-                        <!--<button type="button" class="boton-principal" onclick="guardarCurso(this)">-->
-                        <button type="button" class="boton-principal" onclick="enviarCorreoFacilitadores()">
+                        <button type="button" class="boton-principal" onclick="guardarCurso(this)">
+                        <!--<button type="button" class="boton-principal" onclick="enviarCorreoFacilitadores()">-->
                             <span>Guardar curso</span>
                         </button>
                     </div>
