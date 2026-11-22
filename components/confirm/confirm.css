@@ -128,7 +128,7 @@
     background-color: var(--cleargray);
 }
 #confirm-ko-btn span{
-    color: var(--traing);
+    color: var(--azul);
 }
 #confirm-ko-btn div{
     background-image: url(images/ko-icon.svg);

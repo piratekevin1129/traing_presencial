@@ -18,3 +18,4 @@
     }
     var base = "<?php echo $base ?>"
 </script>
+<script src="<?php echo $base ?>public/assets/scripts/jquery-4.0.0.min.js"></script>

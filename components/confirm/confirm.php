@@ -24,7 +24,11 @@
         getE('confirm-alert-text').innerHTML = data.text
     
         if(data.actionok!=undefined&&data.actionok!=null){
-            getE('confirm-ok-btn').setAttribute('onclick',String(data.actionok+'()'))
+            if(data.paramsok!=undefined&&data.paramsok!=null){
+                getE('confirm-ok-btn').setAttribute('onclick',String(data.actionok+'('+data.paramsok+')'))
+            }else{
+                getE('confirm-ok-btn').setAttribute('onclick',String(data.actionok+'()'))
+            }
         }else{
             getE('confirm-ok-btn').setAttribute('onclick','closeModalConfirm()')
         }

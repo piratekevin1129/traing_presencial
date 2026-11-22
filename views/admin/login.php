@@ -7,6 +7,7 @@
 
     <?php include '../../layouts/css.php'; ?>
     <link href="<?php echo $base ?>public/assets/css/login.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo $base ?>components/sweetalert/sweetalert.css" rel="stylesheet" type="text/css" />
 
     <title>Traing Presencial - Login</title>
 </head>
@@ -74,15 +75,15 @@
                         </div>
                         <div class="login-row-form-body">
                             <div class="login-row-form-input">
-                                <input type="text" placeholder="Cédula *" maxlength="20" autocomplete="off" />
+                                <input id="usuario-txt" type="text" placeholder="Cédula *" maxlength="20" autocomplete="off" />
                             </div>
                             <div class="login-row-form-input">
-                                <input type="password" placeholder="Contraseña *" maxlength="20" autocomplete="off" />
+                                <input id="password-txt" type="password" placeholder="Contraseña *" maxlength="20" autocomplete="off" />
                             </div>
 
-                            <a href="usuarios.php" class="login-row-form-btn1" type="button">
+                            <button class="login-row-form-btn1" type="button" onclick="loginAdmin()">
                                 Ingresar
-                            </a>
+                            </button>
                             
                             <a class="login-row-form-link">¿Olvidaste tu contraseña?</a>
                             
@@ -103,5 +104,10 @@
             <!--whatsapp-->
         </div>
     </div>
+
+    <!--modales-->
+    <?php include '../../components/sweetalert/sweetalert.php'; ?>
+
+    <script src="<?php echo $base ?>public/assets/scripts/admin/login.js"></script>
 </body>
 </html>

@@ -53,6 +53,13 @@ if(isset($_GET['action'])){
                 }
             }
 
+            $textocorreo = '';
+            if($action=='registerUsers'){
+                $textocorreo = '<h3>Usuario Registrado</h3><p>Has sido registrado en TRAING presencial.</p>';
+            }else if($action=='registerTeachers'){
+                $textocorreo = '<h3>Facilitador Registrado</h3><p>Has sido registrado en TRAING presencial como facilitador.</p>';
+            }
+
             if(count($destinatarios)>0){
                 // Construir los destinatarios
                 $to = [];
@@ -78,7 +85,7 @@ if(isset($_GET['action'])){
                     'content' => [
                         [
                             'type' => 'text/html',
-                            'value' => '<h5>Usuario Registrado</h5><p>Has sido registrado en TRAING presencial.</p>'
+                            'value' => $textocorreo
                         ]
                     ]
                 ];
@@ -123,7 +130,12 @@ if(isset($_GET['action'])){
         }else{
             exit('{"status":"error","data":"No hay datos"}');
         }
-    }else{
+    }else if($action=='suscribeUsers'){
+
+    }else if($action=='suscribeTeacher'){
+        
+    }
+    else{
         exit('{"status":"error","data":"no action"}');    
     }
 }else{

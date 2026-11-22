@@ -169,8 +169,19 @@ function registrarFacilitadorFinal(){
         status:'success',
         title:'¡Éxito!',
         text:"El facilitador se ha guardado correctamente",
-        action:'reloadPage'
+        action:'confirmEnviarCorreo'
     });
+}
+
+function confirmEnviarCorreo(){//singular
+    closeModalAlert()
+    openModalConfirm({
+        title:'Enviar correo',
+        text:'¿Desea enviar un correo electrónico al facilitador para notificar el registro?',
+        actionok:'enviarCorreoRegistro',
+        paramsok:1,
+        actionko:'reloadPage'
+    })
 }
 
 ////////////////////////////////////////

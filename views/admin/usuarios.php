@@ -21,7 +21,6 @@
     <link href="<?php echo $base ?>components/sweetalert/sweetalert.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo $base ?>components/confirm/confirm.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo $base ?>components/loader/loader.css" rel="stylesheet" type="text/css" />
-    <script src="<?php echo $base ?>public/assets/scripts/jquery-4.0.0.min.js"></script>
     <title>Traing Presencial - Usuarios</title>
 </head>
 <body>
@@ -142,6 +141,7 @@
     <script src="<?php echo $base ?>public/assets/scripts/form.js"></script>
     <script src="<?php echo $base ?>public/assets/scripts/dropdown.js"></script>
     <script src="<?php echo $base ?>public/assets/scripts/admin/usuarios.js"></script>
+    <script src="<?php echo $base ?>public/assets/scripts/admin/mail-v2.js"></script>
 
     <script>
         var cursos_data = []
