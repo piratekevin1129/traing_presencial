@@ -161,6 +161,7 @@ function iniciarCurso(id_curso){
 }
 
 function iniciarCurso2(){
+    setLoader()
     $.ajax({
         method: 'POST',
         url: base+'api/controllers/courses.php?action=initiateCourse',
@@ -181,6 +182,7 @@ function iniciarCurso2(){
                 })
             }
             active_course_id = -1
+            unsetLoader()
         },
         error: function(xhr, status, error){
             openModalAlert({
@@ -189,6 +191,7 @@ function iniciarCurso2(){
                 text:'Ocurrió un error tratando de iniciar el cusro'
             })
             active_course_id = -1
+            unsetLoader()
         }
 
     })
@@ -205,6 +208,7 @@ function finalizarCurso(id_curso){
 }
 
 function finalizarCurso2(){
+    setLoader()
     $.ajax({
         method: 'POST',
         url: base+'api/controllers/courses.php?action=finishCourse',
@@ -223,6 +227,7 @@ function finalizarCurso2(){
                 })
             }
             active_course_id = -1
+            unsetLoader()
         },
         error: function(xhr, status, error){
             openModalAlert({
@@ -231,6 +236,7 @@ function finalizarCurso2(){
                 text:'Ocurrió un error tratando de finalizar el cusro'
             })
             active_course_id = -1
+            unsetLoader()
         }
 
     })

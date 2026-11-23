@@ -79,7 +79,7 @@ if(isset($_GET['action'])){
                     $ics .= "END:VCALENDAR\r\n";
 
                     //preparar correo
-                    /*$ics_64 = base64_encode($ics);
+                    $ics_64 = base64_encode($ics);
 
                     $contents = [
                         "personalizations" => [
@@ -145,13 +145,12 @@ if(isset($_GET['action'])){
                         } else {
                             array_push($errors,"No se pudo enviar el correo a ".$evento['f']." (".$httpCode.")(".$response.")");
                         }
-                    }*/
-
-                    if(file_put_contents($path.'api/source/evento_'.$evento['f'].'.ics',$ics)){
+                    }
+                    /*if(file_put_contents($path.'api/source/evento_'.$evento['f'].'.ics',$ics)){
                        //bien 
                     }else{
                         array_push($errors,"error guardando el archivo ics");
-                    }
+                    }*/
                 }else{
                     array_push($errors,'Este facilitador no se encontró: '.$evento['f']);
                 }

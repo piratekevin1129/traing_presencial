@@ -310,7 +310,12 @@ function guardarCurso4(){
             var response_data = JSON.parse(response)
             if(response_data.status=='success'){
                 unsetLoader()
-                openModalAlert({status:'success',title:'Curso creado con éxito!',text:'Ya puedes ir a la sección de curso y descargar los códigos QR para la asistencia y finalización'})
+                openModalAlert({
+                    status:'success',
+                    title:'Curso creado con éxito!',
+                    text:'Ya puedes ir a la sección de curso y descargar los códigos QR para la asistencia y finalización',
+                    action:'confirmEnviarCorreo'
+                })
             }else{
                 unsetLoader()
                 openModalAlert({
@@ -329,6 +334,17 @@ function guardarCurso4(){
             })
         }
     });
+}
+
+//////////////////////////////////
+
+function confirmEnviarCorreo(){//correo con la agenda
+    closeModalAlert()
+    openModalConfirm({
+        title:'Enviar correo',
+        text:'¿Desea enviar un correo electrónico al facilitador con la agenda programada?',
+        actionok:'enviarCorreoFacilitadores'
+    })
 }
 
 var facilitadores_charla = []

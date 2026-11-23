@@ -110,6 +110,7 @@ function eliminarSede(){
         if(confirm('¿Realmente desea eliminar esta sede?')){
             //var tbdoy_container = getE('tabla-sedes').getElementsByTagName('tbody')[0]
             //tbdoy_container.removeChild(getE('tabla-sede-row-'+item_selected))
+            setLoader()
             $.ajax({
                 url: base+'api/controllers/headquarters.php?action=deleteHeadquarter',
                 method: 'POST',
@@ -134,10 +135,12 @@ function eliminarSede(){
                             text:"No se pudo eliminar la sede"
                         });
                     }
+                    unsetLoader()
                 },
                 error: function(xhr, status, error) {
                     console.log("Error de servidor");
                     console.log(xhr);
+                    unsetLoader()
                 }
             })
         }

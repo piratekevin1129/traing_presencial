@@ -390,6 +390,7 @@
     <script src="<?php echo $base ?>public/curso-crear/scripts/calendario.js"></script>
     <script src="<?php echo $base ?>public/curso-crear/scripts/cursos-form.js"></script>
     <script src="<?php echo $base ?>public/curso-crear/scripts/cursos-crear.js"></script>
+
     <script>
         var sedes_data = []
         <?php foreach($headquarters as $headquarter){?>

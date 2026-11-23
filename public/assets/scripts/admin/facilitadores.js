@@ -198,6 +198,7 @@ function eliminarFacilitador(){
         if(confirm('¿Realmente desea eliminar este facilitador? \n\nPuede tener cursos asignados')){
             //var tbdoy_container = getE('tabla-facilitadores').getElementsByTagName('tbody')[0]
             //tbdoy_container.removeChild(getE('tabla-facilitador-row-'+item_selected))
+            setLoader()
             $.ajax({
                 url: base+'api/controllers/teachers.php?action=deleteTeacher',
                 method: 'POST',
@@ -213,7 +214,6 @@ function eliminarFacilitador(){
                             text:"El facilitador se ha eliminado correctamente",
                             action:'reloadPage'
                         });
-                        
                     }else{
                         console.log(response)
                         openModalAlert({
@@ -222,10 +222,12 @@ function eliminarFacilitador(){
                             text:"No se pudo eliminar el facilitador"
                         });
                     }
+                    unsetLoader()
                 },
                 error: function(xhr, status, error) {
                     console.log("Error de servidor");
                     console.log(xhr);
+                    unsetLoader()
                 }
             })
         }

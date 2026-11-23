@@ -52,6 +52,7 @@ if(!$valid_session){
     <link href="<?php echo $base ?>public/assets/css/form.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo $base ?>public/assets/css/modal.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo $base ?>components/sweetalert/sweetalert.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo $base ?>components/loader/loader.css" rel="stylesheet" type="text/css" />
     
     <title>Traing Presencial - Cursos</title>
 </head>
@@ -141,6 +142,7 @@ if(!$valid_session){
 
     <!--modales-->
     <?php include '../../components/sweetalert/sweetalert.php'; ?>
+    <?php include '../../components/loader/loader.php'; ?>
 
     <script src="<?php echo $base ?>public/assets/scripts/accordion.js"></script>
     <script src="<?php echo $base ?>public/assets/scripts/modal.js"></script>

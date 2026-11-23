@@ -1,4 +1,4 @@
-function enviarCorreo(p){
+function enviarCorreoRegistro(p){
     closeModalConfirm()
     setLoader()
     //obtener documentos o documento

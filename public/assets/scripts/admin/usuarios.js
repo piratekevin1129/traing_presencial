@@ -225,6 +225,7 @@ function registrarUsuario2(new_id){
                 if(response_data.status=='success'){
                     registrarUsuarioFinal()
                 }else{
+                    unsetLoader()
                     openModalAlert({
                         status:'warning',
                         title:'Algo salió mal',
@@ -283,6 +284,7 @@ function eliminarUsuario(){
         if(confirm('¿Realmente desea eliminar este usuario?')){
             //var tbdoy_container = getE('tabla-usuarios').getElementsByTagName('tbody')[0]
             //tbdoy_container.removeChild(getE('tabla-usuario-row-'+item_selected))
+            setLoader()
             $.ajax({
                 url: base+'api/controllers/users.php?action=deleteUser',
                 method: 'POST',
@@ -307,10 +309,12 @@ function eliminarUsuario(){
                             text:"No se pudo eliminar el usuario"
                         });
                     }
+                    unsetLoader()
                 },
                 error: function(xhr, status, error) {
                     console.log("Error de servidor");
                     console.log(xhr);
+                    unsetLoader()
                 }
             })
         }
@@ -384,6 +388,7 @@ function guardarUsuariosMasivo2(ids_collection){
                 if(response_data.status=='success'){
                     guardarUsuariosMasivoFinal()
                 }else{
+                    unsetLoader()
                     openModalAlert({
                         status:'warning',
                         title:'Algo salió mal',

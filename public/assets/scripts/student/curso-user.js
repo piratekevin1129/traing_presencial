@@ -4,6 +4,7 @@ function clickConfirmarIngreso(c){
         setButtonIngresoLoading()
         confirming_entry = true
     
+        setLoader()
         $.ajax({
             method: 'POST',
             url: base+'api/controllers/student.php?action=confirmEntry',
@@ -26,10 +27,12 @@ function clickConfirmarIngreso(c){
                     setButtonIngresoDefault()
                 }
                 confirming_entry = false
+                unsetLoader()
             },
             error: function(xhr, status, error) {
                 console.log("Error de servidor");
                 console.log(xhr);
+                unsetLoader()
                 openModalAlert({
                     status:'warning',
                     title:'¡Algo salió mal!',
@@ -48,6 +51,7 @@ function clickConfirmarSalida(c){
         setButtonSalidaLoading()
         confirming_entry = true
     
+        setLoader()
         $.ajax({
             method: 'POST',
             url: base+'api/controllers/student.php?action=confirmExit',
@@ -70,10 +74,12 @@ function clickConfirmarSalida(c){
                     setButtonSalidaDefault()
                 }
                 confirming_entry = false
+                unsetLoader()
             },
             error: function(xhr, status, error) {
                 console.log("Error de servidor");
                 console.log(xhr);
+                unsetLoader()
                 openModalAlert({
                     status:'warning',
                     title:'¡Algo salió mal!',
@@ -89,6 +95,7 @@ function clickConfirmarSalida(c){
 /////////////////////////////////
 
 function checkIngresoSalida(){
+    setLoader()
     $.ajax({
         method: 'POST',
         url: base+'api/controllers/student.php?action=checkStatus',
@@ -116,8 +123,10 @@ function checkIngresoSalida(){
                     setButtonSalidaFinalizado()
                     getE('hora-accion-txt').innerHTML = 'Hora de salida: '+response_data.data.horasalida
                 }
+                unsetLoader()
             }else{
                 //los botones se quedan cargando
+                unsetLoader()
                 openModalAlert({
                     status:'warning',
                     title:'¡Algo salió mal!',
@@ -129,6 +138,7 @@ function checkIngresoSalida(){
         error: function(xhr, status, error) {
             console.log("Error de servidor");
             console.log(xhr);
+            unsetLoader()
             //los botones se quedan cargando
             openModalAlert({
                 status:'warning',
