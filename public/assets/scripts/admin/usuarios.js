@@ -24,7 +24,6 @@ function updateCursoFile(event){
             // Ver el arreglo resultante en la consola del navegador (F12)
             //console.log(usuarios_json);
             if(usuarios_json.length>0){
-                console.log(usuarios_json[0].tipo_trabajador)
                 if(
                     usuarios_json[0].tipo_trabajador!=null&&usuarios_json[0].tipo_trabajador!=undefined&&
                     usuarios_json[0].tipo_documento!=null&&usuarios_json[0].tipo_documento!=undefined&&
@@ -250,7 +249,7 @@ function registrarUsuario2(new_id){
 
 function registrarUsuarioFinal(){
     unsetLoader()
-    
+
     openModalAlert({
         status:'success',
         title:'¡Éxito!',
@@ -281,45 +280,50 @@ function eliminarUsuario(){
             text:"Debes seleccionar un usuario de la tabla"
         })
     }else{
-        if(confirm('¿Realmente desea eliminar este usuario?')){
-            //var tbdoy_container = getE('tabla-usuarios').getElementsByTagName('tbody')[0]
-            //tbdoy_container.removeChild(getE('tabla-usuario-row-'+item_selected))
-            setLoader()
-            $.ajax({
-                url: base+'api/controllers/users.php?action=deleteUser',
-                method: 'POST',
-                data:{
-                    id:item_selected
-                },
-                success: function(response){
-                    var response_data = JSON.parse(response)
-                    if(response_data.status=='success'){
-                        openModalAlert({
-                            status:'success',
-                            title:'¡Éxito!',
-                            text:"El usuario se ha eliminado correctamente",
-                            action:'reloadPage'
-                        });
-                        
-                    }else{
-                        console.log(response)
-                        openModalAlert({
-                            status:'warning',
-                            title:'¡Algo salió mal!',
-                            text:"No se pudo eliminar el usuario"
-                        });
-                    }
-                    unsetLoader()
-                },
-                error: function(xhr, status, error) {
-                    console.log("Error de servidor");
-                    console.log(xhr);
-                    unsetLoader()
-                }
-            })
-        }
+        openModalConfirm({
+            text:'¿Realmente desea eliminar este usuario?',
+            actionok:'eliminarUsuario2'
+        })   
     }
-    
+}
+
+function eliminarUsuario2(){
+    closeModalConfirm()
+    //var tbdoy_container = getE('tabla-usuarios').getElementsByTagName('tbody')[0]
+    //tbdoy_container.removeChild(getE('tabla-usuario-row-'+item_selected))
+    setLoader()
+    $.ajax({
+        url: base+'api/controllers/users.php?action=deleteUser',
+        method: 'POST',
+        data:{
+            id:item_selected
+        },
+        success: function(response){
+            var response_data = JSON.parse(response)
+            if(response_data.status=='success'){
+                openModalAlert({
+                    status:'success',
+                    title:'¡Éxito!',
+                    text:"El usuario se ha eliminado correctamente",
+                    action:'reloadPage'
+                });
+                
+            }else{
+                console.log(response)
+                openModalAlert({
+                    status:'warning',
+                    title:'¡Algo salió mal!',
+                    text:"No se pudo eliminar el usuario"
+                });
+            }
+            unsetLoader()
+        },
+        error: function(xhr, status, error) {
+            console.log("Error de servidor");
+            console.log(xhr);
+            unsetLoader()
+        }
+    })
 }
 
 ////////////////////////////////////////
@@ -412,15 +416,27 @@ function guardarUsuariosMasivo2(ids_collection){
 }
 
 function guardarUsuariosMasivoFinal(){
+    unsetLoader()
+    
     openModalAlert({
         status:'success',
         title:'¡Éxito!',
         text:"Se han registrado los usuarios",
-        action:'reloadPage'
+        action:'confirmEnviarCorreo2'
     });
-    closeModalMasivo()
-    unsetLoader()
 }
+
+function confirmEnviarCorreo2(){//plural
+    closeModalAlert()
+    openModalConfirm({
+        title:'Enviar correo',
+        text:'¿Desea enviar un correo electrónico a los usuarios para notificar el registro?',
+        actionok:'enviarCorreoRegistro2',
+        paramsok:0,
+        actionko:'reloadPage'
+    })
+}
+
 
 function closeModalMasivo(){
     //limpiar

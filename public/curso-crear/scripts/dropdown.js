@@ -1,5 +1,3 @@
-var i = 0;
-var j = 0;
 var dropdown_data = []
 var dropdown_active = null
 

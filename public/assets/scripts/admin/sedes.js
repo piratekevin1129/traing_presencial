@@ -107,43 +107,49 @@ function eliminarSede(){
             text:"Debes seleccionar una sede de la tabla"
         })
     }else{
-        if(confirm('¿Realmente desea eliminar esta sede?')){
-            //var tbdoy_container = getE('tabla-sedes').getElementsByTagName('tbody')[0]
-            //tbdoy_container.removeChild(getE('tabla-sede-row-'+item_selected))
-            setLoader()
-            $.ajax({
-                url: base+'api/controllers/headquarters.php?action=deleteHeadquarter',
-                method: 'POST',
-                data:{
-                    id:item_selected
-                },
-                success: function(response){
-                    var response_data = JSON.parse(response)
-                    if(response_data.status=='success'){
-                        openModalAlert({
-                            status:'success',
-                            title:'¡Éxito!',
-                            text:"La sede se ha eliminado correctamente",
-                            action:'reloadPage'
-                        });
-                        
-                    }else{
-                        console.log(response)
-                        openModalAlert({
-                            status:'warning',
-                            title:'¡Algo salió mal!',
-                            text:"No se pudo eliminar la sede"
-                        });
-                    }
-                    unsetLoader()
-                },
-                error: function(xhr, status, error) {
-                    console.log("Error de servidor");
-                    console.log(xhr);
-                    unsetLoader()
-                }
-            })
-        }
+        openModalConfirm({
+            text:'¿Realmente desea eliminar esta sede?',
+            actionok:'eliminarSede2'
+        })
     }
     
+}
+
+function eliminarSede2(){
+    closeModalConfirm()
+    //var tbdoy_container = getE('tabla-sedes').getElementsByTagName('tbody')[0]
+    //tbdoy_container.removeChild(getE('tabla-sede-row-'+item_selected))
+    setLoader()
+    $.ajax({
+        url: base+'api/controllers/headquarters.php?action=deleteHeadquarter',
+        method: 'POST',
+        data:{
+            id:item_selected
+        },
+        success: function(response){
+            var response_data = JSON.parse(response)
+            if(response_data.status=='success'){
+                openModalAlert({
+                    status:'success',
+                    title:'¡Éxito!',
+                    text:"La sede se ha eliminado correctamente",
+                    action:'reloadPage'
+                });
+                
+            }else{
+                console.log(response)
+                openModalAlert({
+                    status:'warning',
+                    title:'¡Algo salió mal!',
+                    text:"No se pudo eliminar la sede"
+                });
+            }
+            unsetLoader()
+        },
+        error: function(xhr, status, error) {
+            console.log("Error de servidor");
+            console.log(xhr);
+            unsetLoader()
+        }
+    })
 }

@@ -105,42 +105,47 @@ function eliminarAula(){
             text:"Debes seleccionar una aula de la tabla"
         })
     }else{
-        if(confirm('¿Realmente desea eliminar esta aula?')){
-            //var tbdoy_container = getE('tabla-aulas').getElementsByTagName('tbody')[0]
-            //tbdoy_container.removeChild(getE('tabla-aula-row-'+item_selected))
-            setLoader()
-            $.ajax({
-                url: base+'api/controllers/rooms.php?action=deleteRoom',
-                method: 'POST',
-                data:{
-                    id:item_selected
-                },
-                success: function(response){
-                    var response_data = JSON.parse(response)
-                    if(response_data.status=='success'){
-                        openModalAlert({
-                            status:'success',
-                            title:'¡Éxito!',
-                            text:"El aula se ha eliminado correctamente",
-                            action:'reloadPage'
-                        });
-                    }else{
-                        console.log(response)
-                        openModalAlert({
-                            status:'warning',
-                            title:'¡Algo salió mal!',
-                            text:"No se pudo eliminar el aula"
-                        });
-                    }
-                    unsetLoader()
-                },
-                error: function(xhr, status, error) {
-                    unsetLoader()
-                    console.log("Error de servidor");
-                    console.log(xhr);
-                }
-            })
-        }
+        openModalConfirm({
+            text:'¿Realmente desea eliminar esta aula?',
+            actionok:'eliminarAula2'
+        })   
     }
-    
+}
+
+function eliminarAula2(){
+    closeModalConfirm()
+    //var tbdoy_container = getE('tabla-aulas').getElementsByTagName('tbody')[0]
+    //tbdoy_container.removeChild(getE('tabla-aula-row-'+item_selected))
+    setLoader()
+    $.ajax({
+        url: base+'api/controllers/rooms.php?action=deleteRoom',
+        method: 'POST',
+        data:{
+            id:item_selected
+        },
+        success: function(response){
+            var response_data = JSON.parse(response)
+            if(response_data.status=='success'){
+                openModalAlert({
+                    status:'success',
+                    title:'¡Éxito!',
+                    text:"El aula se ha eliminado correctamente",
+                    action:'reloadPage'
+                });
+            }else{
+                console.log(response)
+                openModalAlert({
+                    status:'warning',
+                    title:'¡Algo salió mal!',
+                    text:"No se pudo eliminar el aula"
+                });
+            }
+            unsetLoader()
+        },
+        error: function(xhr, status, error) {
+            unsetLoader()
+            console.log("Error de servidor");
+            console.log(xhr);
+        }
+    })
 }

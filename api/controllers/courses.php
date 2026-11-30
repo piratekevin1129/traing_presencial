@@ -339,6 +339,62 @@ if(isset($_GET['action'])){
         }else{
             exit('{"status":"error","data":"no se encontraron los ids para generar el qr"}');
         }
+    }else if($action=='saveCoursesContents'){
+        if(
+            isset($_POST['curso-ids2'])&&
+            isset($_POST['contenidos-ids'])
+        ) {
+            $ids = explode(",",$_POST['curso-ids2']);
+            $contents_folder = '../../public/cursos/'.$ids[0].'/content/';
+            if (!file_exists($contents_folder)) {
+                mkdir($contents_folder, 0777, true);
+            }
+
+            $temas = explode(",",$_POST['contenidos-ids']);
+            $errores = array();
+            $courses_materials_file_data = array();
+            $temas_data = array();
+            
+            foreach($temas as $tema){
+                $tema_name = 'tema-'.$tema;
+                $tema_nombre = $_FILES['material-inp-'.$tema]['name'];
+                $tema_ext = pathinfo($tema_nombre, PATHINFO_EXTENSION);
+
+                $tema_fullname = $tema_name.'.'.$tema_ext;
+                $tema_final = $contents_folder.$tema_fullname;
+                
+                if (move_uploaded_file($_FILES['material-inp-'.$tema]['tmp_name'], $tema_final)) {
+                    array_push($temas_data,array(
+                        'id'=>(int)$tema,
+                        'nombre'=>(string)$_POST['contenido-inp-'.$tema],
+                        'folder'=>$tema_fullname
+                    ));
+                } else {
+                    array_push($errores,'Error guardando el archivo: '.$tema);
+                }
+            }
+
+            if(count($errores)==0){
+                foreach($ids as $curso){
+                    array_push($courses_materials_file_data,array(
+                        'id'=>(int)$curso,
+                        'folder'=>(int)$ids[0],
+                        'temas'=>$temas_data
+                    ));
+                }
+
+                $courses_materials_file_txt = json_encode($courses_materials_file_data);
+                if(file_put_contents($path.'data/db/courses_materials.json',$courses_materials_file_txt)){
+                    exit('{"status":"success","data":""}');
+                }else{
+                    exit('{"status":"error","data":"error guardando la data de los materiales"}');
+                }
+            }else{
+                exit('{"status":"error","data":'.json_encode($errores).'}');
+            }   
+        } else {
+            exit('{"status":"error","data":"no se encontraron los datos para guardar la imagen"}');
+        }
     }else{
         exit('{"status":"error","data":"action not loaded"}');
     }

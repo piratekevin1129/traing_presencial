@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "folder": 1,
+        "temas": [
+            {
+                "id": 1,
+                "nombre": "medio ambiente",
+                "folder": "tema-1.pdf"
+            },
+            {
+                "id": 2,
+                "nombre": "pokemon",
+                "folder": "tema-2.mp4"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "folder": 1,
+        "temas": [
+            {
+                "id": 1,
+                "nombre": "medio ambiente",
+                "folder": "tema-1.pdf"
+            },
+            {
+                "id": 2,
+                "nombre": "pokemon",
+                "folder": "tema-2.mp4"
+            }
+        ]
+    }
+]

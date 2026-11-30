@@ -171,7 +171,7 @@ function iniciarCurso2(){
         success: function(response){
             var response_data = JSON.parse(response)
             if(response_data.status=='success'){
-                window.open(base+'public/docs/curso-medio-ambiente.pdf')
+                window.open(base+'views/student/curso.php?courseid='+active_course_id)
                 //cambiar boton a finalizar
                 reloadPage()
             }else{

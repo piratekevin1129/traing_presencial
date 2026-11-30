@@ -140,6 +140,7 @@ function agregarContenido(){
         nombre:"",
         file:false
     })
+    getE('contenidos_ids').value = String(contenidos_data.length)
 }
 
 function updateFileContent(id,inpu,event){
@@ -168,4 +169,8 @@ function eliminarMaterial(id){
     
         getE('contenidos-content').removeChild(getE('contenido-content-'+id))
     }
+}
+
+function updateContenidosIds(){
+    
 }

@@ -180,44 +180,58 @@ function guardarCurso(btn){
             text:'Por favor asegúrate de diligenciar:<br>• Un nombre<br>• Una imagen<br>•Una fecha mínimo para el curso'
         })
     }else{
-        setLoader()
-        $.ajax({
-            method: 'POST',
-            url: base+'api/controllers/courses.php?action=saveCourses',
-            data: {
-                nombre:nombre_val,
-                descripcion:descripcion_val,
-                tiempo:parseInt(tiempo_inp),
-                tiempo2:tiempo2_sel,
-                encargados:JSON.stringify(encargados_list),
-                charlas:JSON.stringify(charlas_data)
-            },
-            success: function(response){
-                var response_data = JSON.parse(response)
-                if(response_data.status=='success'){
-                    //guardar usuarios registrados
-                    guardarCurso2(response_data.data)
-                }else{
+        //validar contenidos
+        var archivos_vacios = 0
+        for(i = 0;i<contenidos_data.length;i++){
+            if(is_empty(contenidos_data[i].nombre)||!contenidos_data[i].file){
+                archivos_vacios++
+            }
+        }
+
+        if(archivos_vacios>0){
+            openModalAlert({
+                status:'warning',
+                title:'Contenidos vacios',
+                text:'Verifica que todos los temas en la sección de <span>Contenidos</span> tengan su respectivo material de estudio (pdf, video, excel, otro) y nombre'
+            })
+        }else{
+            setLoader()
+            $.ajax({
+                method: 'POST',
+                url: base+'api/controllers/courses.php?action=saveCourses',
+                data: {
+                    nombre:nombre_val,
+                    descripcion:descripcion_val,
+                    tiempo:parseInt(tiempo_inp),
+                    tiempo2:tiempo2_sel,
+                    encargados:JSON.stringify(encargados_list),
+                    charlas:JSON.stringify(charlas_data)
+                },
+                success: function(response){
+                    var response_data = JSON.parse(response)
+                    if(response_data.status=='success'){
+                        //guardar usuarios registrados
+                        guardarCurso2(response_data.data)
+                    }else{
+                        unsetLoader()
+                        openModalAlert({
+                            status:'warning',
+                            title:'Algo salió mal',
+                            text:'No se pudo guardar el curso'
+                        })
+                    }
+                },
+                error: function(xhr, status, error){
                     unsetLoader()
                     openModalAlert({
                         status:'warning',
                         title:'Algo salió mal',
-                        text:'No se pudo guardar el curso'
+                        text:'Ocurrió un error tratando de guardar el curso'
                     })
                 }
-            },
-            error: function(xhr, status, error){
-                unsetLoader()
-                openModalAlert({
-                    status:'warning',
-                    title:'Algo salió mal',
-                    text:'Ocurrió un error tratando de guardar el curso'
-                })
-            }
-        })
+            })
+        }
     }
-
-
 }
 
 function guardarCurso2(ids_collection){
@@ -276,7 +290,7 @@ function guardarCurso3(ids_collection){
             if(response_data.status=='success'){
                 //guardar imagen
                 getE('curso_ids').value = ids_collection[0]
-                guardarCurso4()
+                guardarCurso4(ids_collection)
             }else{
                 unsetLoader()
                 openModalAlert({
@@ -297,13 +311,56 @@ function guardarCurso3(ids_collection){
     })
 }
 
-function guardarCurso4(){
+function guardarCurso4(ids_collection){
     var datosimagen = new FormData(getE('curso-img-form'));
 
     $.ajax({
         url: base+'api/controllers/courses.php?action=saveCoursesImage',
         type: 'POST',
         data: datosimagen,
+        contentType: false,
+        processData: false,
+        success: function(response) {
+            var response_data = JSON.parse(response)
+            if(response_data.status=='success'){
+                guardarCurso5(ids_collection)
+            }else{
+                unsetLoader()
+                openModalAlert({
+                    status:'warning',
+                    title:'Algo salió mal',
+                    text:'No se pudo guardar la imagen del curso'
+                })
+            }
+        },
+        error: function(xhr, status, error) {
+            unsetLoader()
+            openModalAlert({
+                status:'warning',
+                title:'Algo salió mal',
+                text:'Ocurrió un error guardando la imagen del curso'
+            })
+        }
+    });
+}
+
+//function guardarCurso5(ids_collection){
+function guardarCurso5(){
+    var ids_collection = [1,2]
+    var arr_ids = []
+    for(var c = 0;c<contenidos_data.length;c++){
+        arr_ids.push(contenidos_data[c].id)
+    }
+    var str_ids = arr_ids.join(",")
+    getE('contenidos_ids').value = String(str_ids)
+    getE('curso_ids2').value = String(ids_collection.join(","))
+
+    var datoscontenidos = new FormData(getE('contenidos-form'));
+
+    $.ajax({
+        url: base+'api/controllers/courses.php?action=saveCoursesContents',
+        type: 'POST',
+        data: datoscontenidos,
         contentType: false,
         processData: false,
         success: function(response) {
@@ -334,6 +391,8 @@ function guardarCurso4(){
             })
         }
     });
+    
+    
 }
 
 //////////////////////////////////
@@ -491,9 +550,11 @@ function enviarCorreoFacilitadores(){
                 })
                 console.log(response_data)
             }
+            closeModalConfirm()
             unsetLoader()
         },
         error: function(xhr, status, error){
+            closeModalConfirm()
             unsetLoader()
             openModalAlert({
                 status:'warning',

@@ -398,7 +398,7 @@ if(isset($_GET['courseid'])){
                                             </div>
                                             <div class="col-material">
                                                 <div class="file">
-                                                    <input id="material-inp-1" type="file" name="material-inp-1" accept=".png,.jpeg,.jpg,.pdf,.mp4" onchange="updateFileContent(this,event)" />
+                                                    <input id="material-inp-1" type="file" name="material-inp-1" accept=".png,.jpeg,.jpg,.pdf,.mp4" onchange="updateFileContent(1,this,event)" />
                                                     <p>Selecciona un archivo</p>
                                                     <div></div>
                                                 </div>

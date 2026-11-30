@@ -18,6 +18,7 @@
     <link href="<?php echo $base ?>public/assets/css/dropdown.css" rel="stylesheet" type="text/css" />
 
     <link href="<?php echo $base ?>components/sweetalert/sweetalert.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo $base ?>components/confirm/confirm.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo $base ?>components/loader/loader.css" rel="stylesheet" type="text/css" />
     <title>Traing Presencial - Facilitadores</title>
 </head>
@@ -125,6 +126,7 @@
     <?php include './modals/registrar-facilitadores.php'; ?>
     <?php include './modals/form-facilitador.php'; ?>
     <?php include '../../components/sweetalert/sweetalert.php'; ?>
+    <?php include '../../components/confirm/confirm.php'; ?>
     <?php include '../../components/loader/loader.php'; ?>
 
     <!-- use version 0.20.3 -->

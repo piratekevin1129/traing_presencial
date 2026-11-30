@@ -20,7 +20,12 @@
 
 <script>
     function openModalConfirm(data){
-        getE('confirm-alert-title').innerHTML = data.title
+        if(data.title!=undefined&&data.title!=null){
+            getE('confirm-alert-title').innerHTML = data.title
+        }else{
+            getE('confirm-alert-title').innerHTML = '¿Está seguro?'
+        }
+        
         getE('confirm-alert-text').innerHTML = data.text
     
         if(data.actionok!=undefined&&data.actionok!=null){

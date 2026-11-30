@@ -5,12 +5,12 @@ PRIORITARIOS:
 modal de crear aula/facilitador/sede en caliente
 validar sede, aula y facilitador en la creación del curso, cuando se han eliminado
 validar duracion del curso que si sea entre 1 y 12 y 0 y 59
+exportar reporte correctamente en excel
+no se ve la imagen en la vista del estudiante
 
 NO TAN PRIORITARIOS:
-estilo al modal de confirm
 contenidos funcionales
 validar que todas las fechas del calendario tengan una hora, un facilitador y una sede
-validar que el admin suba el excel de forma correcta
 paginador de usuarios
 
 

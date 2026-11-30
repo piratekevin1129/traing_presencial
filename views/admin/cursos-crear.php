@@ -26,6 +26,7 @@
     <link href="<?php echo $base ?>components/sweetalert/sweetalert.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo $base ?>components/loader/loader.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo $base ?>public/assets/css/tabla.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo $base ?>components/confirm/confirm.css" rel="stylesheet" type="text/css" />
 
     <title>Traing Presencial - Crear curso</title>
 </head>
@@ -339,6 +340,7 @@
 
                                 <form id="contenidos-form" enctype="multipart/form-data">
                                     <input type="hidden" name="contenidos-ids" id="contenidos_ids" />
+                                    <input type="hidden" name="curso-ids2" id="curso_ids2" />
 
                                     <div id="contenidos-content">
                                         <div class="row-material" id="contenido-content-1">
@@ -350,7 +352,7 @@
                                             </div>
                                             <div class="col-material">
                                                 <div class="file">
-                                                    <input id="material-inp-1" type="file" name="material-inp-1" accept=".png,.jpeg,.jpg,.pdf,.mp4" onchange="updateFileContent(this,event)" />
+                                                    <input id="material-inp-1" type="file" name="material-inp-1" accept=".png,.jpeg,.jpg,.pdf,.mp4" onchange="updateFileContent(1,this,event)" />
                                                     <p>Selecciona un archivo</p>
                                                     <div></div>
                                                 </div>
@@ -370,7 +372,8 @@
                     <div class="hr"></div>
 
                     <div class="col-right">
-                        <button type="button" class="boton-principal" onclick="guardarCurso(this)">
+                        <button type="button" class="boton-principal" onclick="guardarCurso5(this)">
+                        <!--<button type="button" class="boton-principal" onclick="guardarCurso(this)">-->
                         <!--<button type="button" class="boton-principal" onclick="enviarCorreoFacilitadores()">-->
                             <span>Guardar curso</span>
                         </button>
@@ -384,6 +387,7 @@
     <?php include './modals/repetir-curso.php'; ?>
     <?php include '../../components/sweetalert/sweetalert.php'; ?>
     <?php include '../../components/loader/loader.php'; ?>
+    <?php include '../../components/confirm/confirm.php'; ?>
     
     <script src="<?php echo $base ?>public/assets/scripts/modal.js"></script>
     <script src="<?php echo $base ?>public/curso-crear/scripts/dropdown.js"></script>
@@ -548,8 +552,7 @@
         window.onload = function(){
             setDropdown()
             setCalendario('curso-presencial-calendario')
-            getE('current-mes-txt').innerHTML = meses[current_mes].m
-            
+            getE('current-mes-txt').innerHTML = meses[current_mes].m            
         }
         
     </script>

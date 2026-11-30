@@ -195,44 +195,51 @@ function eliminarFacilitador(){
             text:"Debes seleccionar un facilitador de la tabla"
         })
     }else{
-        if(confirm('¿Realmente desea eliminar este facilitador? \n\nPuede tener cursos asignados')){
-            //var tbdoy_container = getE('tabla-facilitadores').getElementsByTagName('tbody')[0]
-            //tbdoy_container.removeChild(getE('tabla-facilitador-row-'+item_selected))
-            setLoader()
-            $.ajax({
-                url: base+'api/controllers/teachers.php?action=deleteTeacher',
-                method: 'POST',
-                data:{
-                    id:item_selected
-                },
-                success: function(response){
-                    var response_data = JSON.parse(response)
-                    if(response_data.status=='success'){
-                        openModalAlert({
-                            status:'success',
-                            title:'¡Éxito!',
-                            text:"El facilitador se ha eliminado correctamente",
-                            action:'reloadPage'
-                        });
-                    }else{
-                        console.log(response)
-                        openModalAlert({
-                            status:'warning',
-                            title:'¡Algo salió mal!',
-                            text:"No se pudo eliminar el facilitador"
-                        });
-                    }
-                    unsetLoader()
-                },
-                error: function(xhr, status, error) {
-                    console.log("Error de servidor");
-                    console.log(xhr);
-                    unsetLoader()
-                }
-            })
-        }
+        openModalConfirm({
+            text:'¿Realmente desea eliminar este facilitador? <br><br>Puede tener cursos asignados',
+            actionok:'eliminarFacilitador2'
+        })
+        
     }
     
+}
+
+function eliminarFacilitador2(){
+    closeModalConfirm()
+    //var tbdoy_container = getE('tabla-facilitadores').getElementsByTagName('tbody')[0]
+    //tbdoy_container.removeChild(getE('tabla-facilitador-row-'+item_selected))
+    setLoader()
+    $.ajax({
+        url: base+'api/controllers/teachers.php?action=deleteTeacher',
+        method: 'POST',
+        data:{
+            id:item_selected
+        },
+        success: function(response){
+            var response_data = JSON.parse(response)
+            if(response_data.status=='success'){
+                openModalAlert({
+                    status:'success',
+                    title:'¡Éxito!',
+                    text:"El facilitador se ha eliminado correctamente",
+                    action:'reloadPage'
+                });
+            }else{
+                console.log(response)
+                openModalAlert({
+                    status:'warning',
+                    title:'¡Algo salió mal!',
+                    text:"No se pudo eliminar el facilitador"
+                });
+            }
+            unsetLoader()
+        },
+        error: function(xhr, status, error) {
+            console.log("Error de servidor");
+            console.log(xhr);
+            unsetLoader()
+        }
+    })
 }
 
 ////////////////////////////////////////
@@ -277,15 +284,27 @@ function guardarFacilitadoresMasivo(){
 }
 
 function guardarFacilitadoresMasivoFinal(){
+    unsetLoader()
+
     openModalAlert({
         status:'success',
         title:'¡Éxito!',
         text:"Se han registrado los facilitadores",
-        action:'reloadPage'
+        action:'confirmEnviarCorreo3'
     });
-    closeModalMasivo()
-    unsetLoader()
 }
+
+function confirmEnviarCorreo3(){//plural
+    closeModalAlert()
+    openModalConfirm({
+        title:'Enviar correo',
+        text:'¿Desea enviar un correo electrónico a los facilitadores para notificar el registro?',
+        actionok:'enviarCorreoRegistro3',
+        paramsok:1,
+        actionko:'reloadPage'
+    })
+}
+
 
 function closeModalMasivo(){
     //limpiar

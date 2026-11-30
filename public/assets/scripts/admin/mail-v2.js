@@ -3,8 +3,38 @@ function enviarCorreoRegistro(p){
     setLoader()
     //obtener documentos o documento
     var docs = []
-    docs.push(getE('numero-documento-txt').value)
+    docs.push(String(getE('numero-documento-txt').value))
 
+    sendMailRegistro(p,docs)
+}
+function enviarCorreoRegistro2(p){
+    closeModalConfirm()
+    setLoader()
+    //obtener documentos o documento
+    var docs = []
+
+    for(var d = 0;d<usuarios_json.length;d++){
+        docs.push(String(usuarios_json[d].documento))
+    }
+    
+    sendMailRegistro(p,docs)
+    closeModalMasivo()
+}
+function enviarCorreoRegistro3(p){
+    closeModalConfirm()
+    setLoader()
+    //obtener documentos o documento
+    var docs = []
+
+    for(var d = 0;d<facilitadores_json.length;d++){
+        docs.push(String(facilitadores_json[d].documento))
+    }
+    
+    sendMailRegistro(p,docs)
+    closeModalMasivo()
+}
+
+function sendMailRegistro(p,docs){
     var action = ''
     if(p==0){
         action = 'registerUsers'
@@ -12,7 +42,8 @@ function enviarCorreoRegistro(p){
         action = 'registerTeachers'
     }
 
-    $.ajax({
+    console.log(docs)
+    /*$.ajax({
         method: 'POST',
         url: base+'api/controllers/mail-v2.php?action='+action,
         data:{
@@ -41,5 +72,5 @@ function enviarCorreoRegistro(p){
             console.log("Error de servidor");
             console.log(xhr);
         }
-    })
+    })*/
 }

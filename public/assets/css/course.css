@@ -1,0 +1,115 @@
+#curso-container{
+    height: 100vh;
+    overflow: hidden;
+}
+
+#curso-menu{
+    position: absolute;
+    top: 0px;
+    width: 250px;
+    height: 100%;
+    background-color: var(--blanco);
+    border-right: var(--azulclaro) solid 1px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    transition: left 0.5s;
+}
+
+#curso-menu-items{
+    height: auto;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gris) var(--blanco); /* thumb color and track color */
+}
+#curso-menu-items::-webkit-scrollbar{
+    width: 10px;
+}
+#curso-menu-items::-webkit-scrollbar-track{
+    background-color: var(--blanco);
+}
+#curso-menu-items::-webkit-scrollbar-thumb {
+    background: var(--gris);
+}
+
+.curso-menu-on{
+    left: 0px;
+}
+.curso-menu-off{
+    left: -250px;
+}
+
+.curso-menu-toggle,
+.curso-menu-item{
+    
+}
+.curso-menu-toggle button,
+.curso-menu-item button{
+    width: 100%;
+    height: auto;
+    padding: 8px;
+    cursor: pointer;
+    border-bottom: var(--azulclaro) solid 1px;
+    background-color: var(--blanco);
+}
+.curso-menu-toggle button{
+    position: relative;
+    justify-content: flex-end;
+    transition: width 0.5s, left 0.5s;
+}
+.curso-menu-item button{
+    justify-content: flex-start;
+}
+.curso-menu-item button:hover,
+.curso-menu-toggle button:hover{
+    background-color: var(--menugray);
+}
+
+.curso-menu-toggle button img{
+    display: block;
+    width: 25px;
+    height: 25px;
+
+    transition: transform 0.5s;
+}
+.curso-menu-item button span{
+    font-family: var(--fontmedium);
+    color: var(--verde);
+    font-size: 1rem;
+}
+
+.curso-menu-off .curso-menu-toggle button{
+    left: 100%;
+    width: 45px;
+}
+.curso-menu-off .curso-menu-toggle button img{
+    transform: rotate(180deg);
+}
+.curso-menu-on .curso-menu-toggle button{
+    left: 0px;
+    width: 100%;
+}
+.curso-menu-on .curso-menu-toggle button img{
+    transform: rotate(0deg);
+}
+
+/**********************/
+
+#curso-view{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+#curso-iframe{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: auto;
+}

@@ -11,10 +11,4 @@ if(
 ){
     $valid_session = true;
 }
- 
-function exitPage(){
-    //echo __DIR__;
-    header("Location: ../student/prelogin.php");
-    exit();
-}
 ?>

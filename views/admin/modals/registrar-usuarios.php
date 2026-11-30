@@ -7,30 +7,6 @@
             </button>
         </div>
         <div class="modal-body">
-            <p class="modal-subtitle">Cursos disponibles</p>
-
-            <div class="modal-dropdown-container">
-                <button id="cursos-dropdown-2" class="modal-dropdown modal-dropdown-collapsed" onfocus="toggleDropdown(this,'on')" onblur="toggleDropdown(this,'off')">
-                    <span>Agrega cursos</span>
-                    <div class="modal-dropdown-box">
-                        <?php foreach($courses as $c=>$course){?>                            
-                        <div 
-                            onclick="dropdownClickItem(this,<?php echo $c; ?>,2)" 
-                            class="modal-dropdown-item" 
-                            data-value="<?php echo $course['id']?>"
-                        >
-                            <div></div>
-                            <p><?php echo $course['nombre']?></p>
-                        </div>
-                        <?php } ?>
-                    </div>
-                </button>
-            </div>
-
-            <div id="modal-cursos-preview-2" class="modal-cursos-preview">
-                <!--<div class="modal-curso-preview"></div>-->
-            </div>
-            
             <div class="modal-input-container">
                 <div class="modal-input">
                     <form id="lista-usuarios-form">
@@ -62,6 +38,30 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+
+            <p class="modal-subtitle">Cursos disponibles</p>
+
+            <div class="modal-dropdown-container">
+                <button id="cursos-dropdown-2" class="modal-dropdown modal-dropdown-collapsed" onfocus="toggleDropdown(this,'on')" onblur="toggleDropdown(this,'off')">
+                    <span>Agrega cursos</span>
+                    <div class="modal-dropdown-box">
+                        <?php foreach($courses as $c=>$course){?>                            
+                        <div 
+                            onclick="dropdownClickItem(this,<?php echo $c; ?>,2)" 
+                            class="modal-dropdown-item" 
+                            data-value="<?php echo $course['id']?>"
+                        >
+                            <div></div>
+                            <p><?php echo $course['nombre']?></p>
+                        </div>
+                        <?php } ?>
+                    </div>
+                </button>
+            </div>
+
+            <div id="modal-cursos-preview-2" class="modal-cursos-preview">
+                <!--<div class="modal-curso-preview"></div>-->
             </div>
         </div>
         <div class="modal-footer">
