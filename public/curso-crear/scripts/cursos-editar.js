@@ -135,7 +135,7 @@ function actualizarCurso3(){
         success: function(response) {
             var response_data = JSON.parse(response)
             if(response_data.status=='success'){
-                actualizarFinal()
+                actualizarCurso4()
             }else{
                 unsetLoader()
                 openModalAlert({
@@ -151,6 +151,85 @@ function actualizarCurso3(){
                 status:'warning',
                 title:'Algo salió mal',
                 text:'Ocurrió un error actualizando la imagen del curso'
+            })
+        }
+    });
+}
+
+function actualizarCurso4(){
+    //actualizar contenidos
+    
+    //mirar si eliminó contenidos
+    if(contenidos_data_originales!=contenidos_data){
+        //verificar si hay contenidos nuevos
+        var contenidos_nuevos = 0
+        for(i = 0;i<contenidos_data.length;i++){
+            if(!contenidos_data[i].heredado){
+                contenidos_nuevos++
+            }
+        }
+    
+        if(contenidos_nuevos>0){
+            //mirar si hay contenidos editados
+            var contenidos_editados = 0
+            for(i = 0;i<contenidos_data.length;i++){
+                if(contenidos_data[i].heredado){
+                    if(contenidos_data[i].file){
+                        //es heredado y hay un archivo nuevo
+                        contenidos_editados++
+                    }
+                }
+            }
+
+            if(contenidos_editados>0){
+                actualizarCurso5()
+            }else{
+                actualizarFinal()
+            }
+        }else{
+            actualizarFinal()
+        }
+    }else{
+        actualizarFinal()
+    }
+}
+
+function actualizarCurso5(){
+    var arr_ids = []
+    for(var c = 0;c<contenidos_data.length;c++){
+        arr_ids.push(contenidos_data[c].id)
+    }
+    var str_ids = arr_ids.join(",")
+    getE('contenidos_ids').value = String(str_ids)
+    
+    var datoscontenidos = new FormData(getE('contenidos-form'));
+
+    $.ajax({
+        url: base+'api/controllers/courses.php?action=updateCoursesContents',
+        type: 'POST',
+        data: datoscontenidos,
+        contentType: false,
+        processData: false,
+        success: function(response) {
+            var response_data = JSON.parse(response)
+            if(response_data.status=='success'){
+                unsetLoader()
+                actualizarFinal()
+            }else{
+                unsetLoader()
+                openModalAlert({
+                    status:'warning',
+                    title:'Algo salió mal',
+                    text:'No se pudo actualizar los contenidos del curso'
+                })
+            }
+        },
+        error: function(xhr, status, error) {
+            unsetLoader()
+            openModalAlert({
+                status:'warning',
+                title:'Algo salió mal',
+                text:'Ocurrió un error actualizando los contenidos del curso'
             })
         }
     });

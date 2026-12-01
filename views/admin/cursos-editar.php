@@ -3,6 +3,7 @@
 
 require('../../data/courses.php');
 require('../../data/courses_users.php');
+require('../../data/courses_materials.php');
 
 $course_data = array(
     'id'=>0,
@@ -26,6 +27,12 @@ $course_data = array(
     'tiempo2'=>"",
     'encargados'=>array(),
     'users'=>array()
+);
+
+$course_material = array(
+    'id'=>0,
+    'folder'=>0,
+    'temas'=>array()
 );
 
 if(isset($_GET['courseid'])){
@@ -75,6 +82,25 @@ if(isset($_GET['courseid'])){
         foreach($courses_users as $cu){
             if($course_data['id']==$cu['id']){
                 $course_data['users'] = $cu['users'];
+                break;
+            }
+        }
+
+        foreach($courses_materials as $cm){
+            if($course_data['id']==$cm['id']){
+                $course_material['id'] = $cm['id'];
+                $course_material['folder'] = $cm['folder'];
+
+                $temas = array();
+                foreach($cm['temas'] as $cm_t){
+                    array_push($temas,array(
+                        'id'=>$cm_t['id'],
+                        'nombre'=>$cm_t['nombre'],
+                        'path'=>$cm_t['path']
+                    ));
+                }
+
+                $course_material['temas'] = $temas;
                 break;
             }
         }
@@ -191,12 +217,12 @@ if(isset($_GET['courseid'])){
                                         <div class="col-tiempo">
                                             <div class="input">
                                                 <input id="tiempo-inp" placeholder="10" min="1" max="100" type="number" maxlength="3" autocomplete="off" name="tiempo" value="<?php echo $course_data['tiempo']?>" />
-                                                <label>Tiempo (1-100)</label>
+                                                <label id="tiempo-lab">Tiempo (1-12)</label>
                                             </div>
                                         </div>
                                         <div class="col-tiempo">
                                             <div class="select">
-                                                <select name="tiempo2" id="tiempo2-sel">
+                                                <select name="tiempo2" id="tiempo2-sel" onchange="changeDuracion()">
                                                     <option value="minutos">Minutos</option>
                                                     <option value="horas" selected>Horas</option>
                                                 </select>
@@ -372,6 +398,9 @@ if(isset($_GET['courseid'])){
                                                 </tbody>
                                             </table>
                                         </form>
+                                        <?php if(count($users)==0){?>
+                                        <p class="text">No hay usuarios registrados</p>
+                                        <?php } ?>
                                     </div>
                                 </div>
                             </div>
@@ -386,28 +415,36 @@ if(isset($_GET['courseid'])){
                                 </button>
 
                                 <form id="contenidos-form" enctype="multipart/form-data">
-                                    <input type="hidden" name="contenidos-ids" id="contenidos_ids" />
+                                    <?php 
+                                    $contenidos_ids = array_column($course_material['temas'], 'id');
+                                    $str_ids = implode(",",$contenidos_ids);
+                                    ?>
+                                    <input type="hidden" name="heredado-ids" value="<?php echo $course_material['folder']?>" />
+                                    <input type="hidden" name="contenidos-ids" id="contenidos_ids" value="<?php echo $str_ids?>" />
+                                    <input type="hidden" name="curso-ids2" id="curso_ids2" value="<?php echo $course_data['id']?>" />
 
                                     <div id="contenidos-content">
-                                        <div class="row-material" id="contenido-content-1">
+                                        <?php foreach($course_material['temas'] as $material){?>
+                                        <div class="row-material" id="contenido-content-<?php echo $material['id']?>">
                                             <div class="col-material">
                                                 <div class="input">
-                                                    <input id="contenido-inp-1" name="contenido-inp-1" placeholder="Nombre del tema" type="text" maxlength="100" autocomplete="off" />
+                                                    <input id="contenido-inp-<?php echo $material['id']?>" name="contenido-inp-<?php echo $material['id']?>" placeholder="Nombre del tema" type="text" maxlength="100" autocomplete="off" value="<?php echo $material['nombre']?>" />
                                                     <label>Mínimo 3 máximo 100 caracteres</label>
                                                 </div>
                                             </div>
                                             <div class="col-material">
                                                 <div class="file">
-                                                    <input id="material-inp-1" type="file" name="material-inp-1" accept=".png,.jpeg,.jpg,.pdf,.mp4" onchange="updateFileContent(1,this,event)" />
-                                                    <p>Selecciona un archivo</p>
+                                                    <input id="material-inp-<?php echo $material['id']?>" type="file" name="material-inp-<?php echo $material['id']?>" accept=".png,.jpeg,.jpg,.pdf,.mp4" onchange="updateFileContent(1,this,event)" />
+                                                    <p>../<?php echo $material['path']?></p>
                                                     <div></div>
                                                 </div>
                                                 <label class="file-label">Formatos permitidos: Imagen, Video, PDF</label>
                                             </div>
-                                            <button class="eliminar-contenido-btn" type="button" onclick="eliminarMaterial(1)">
+                                            <button class="eliminar-contenido-btn" type="button" onclick="eliminarMaterial(<?php echo $material['id']?>)">
                                                 <img src="<?php echo $base ?>public/curso-crear/images/clear2-icon.svg" />
                                             </button>
                                         </div>
+                                        <?php } ?>
                                     </div>
                                 </form>
                             </div>
@@ -419,7 +456,7 @@ if(isset($_GET['courseid'])){
 
                     <div class="col-right">
                         <button type="button" class="boton-principal" onclick="actualizarCurso(this)">
-                            <span>Actualizar curso</span>
+                            <span>Guardar curso</span>
                         </button>
                     </div>
                 </div>
@@ -430,6 +467,7 @@ if(isset($_GET['courseid'])){
     <!--modales-->
     <?php include '../../components/sweetalert/sweetalert.php'; ?>
     <?php include '../../components/loader/loader.php'; ?>
+    <?php include '../../components/confirm/confirm.php'; ?>
     
     <script src="<?php echo $base ?>public/assets/scripts/modal.js"></script>
     <script src="<?php echo $base ?>public/curso-crear/scripts/dropdown.js"></script>
@@ -443,16 +481,20 @@ if(isset($_GET['courseid'])){
         <?php foreach($headquarters as $headquarter){?>
         
         sedes_data.push({
-            id:<?php echo $headquarter['id']?>,
-            nombre:"<?php echo $headquarter['nombre']?>"
+            id:Number(<?php echo $headquarter['id']?>),
+            nombre:"<?php echo $headquarter['nombre']?>",
+            departamento:"<?php echo $headquarter['departamento']?>",
+            ciudad:"<?php echo $headquarter['ciudad']?>",
+            direccion:"<?php echo $headquarter['direccion']?>"
         })
         <?php } ?>
         
         var aulas_data = []
         <?php foreach($rooms as $r){ ?>
         aulas_data.push({
-            id:<?php echo $r['id']?>,
+            id:Number(<?php echo $r['id']?>),
             nombre:"<?php echo $r['nombre']?>",
+            extra:"<?php echo $r['extra']?>",
             sedeid:Number(<?php echo $r['sedeid']?>)
         })
         <?php } ?>
@@ -472,6 +514,14 @@ if(isset($_GET['courseid'])){
         <?php foreach($course_data['users'] as $u){ ?>
         estudiantes_data.push(Number(<?php echo $u['id']?>))
         <?php } ?>
+
+        function changeDuracion(sel){
+            if(sel.value=='horas'){
+                getE('tiempo-lab').innerHTML = 'Tiempo (1-12)'
+            }else{
+                getE('tiempo-lab').innerHTML = 'Tiempo (0-59)'
+            }
+        }
 
         window.onload = function(){
             setDropdown()
@@ -506,6 +556,17 @@ if(isset($_GET['courseid'])){
             getE('aula-sel').value = aula_data
         }
 
+        var contenidos_data = []
+        <?php foreach($course_material['temas'] as $cm){?>
+        contenidos_data.push({
+            id:<?php echo $cm['id']?>,
+            nombre:"<?php echo $cm['nombre']?>",
+            file:false,
+            heredado:true
+        })
+        <?php } ?>
+
+        var contenidos_data_originales = Number(<?php echo count($course_material['temas'])?>)
         
     <?php } else {?>
         openModalAlert({

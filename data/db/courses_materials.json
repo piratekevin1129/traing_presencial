@@ -5,29 +5,18 @@
         "temas": [
             {
                 "id": 1,
-                "nombre": "medio ambiente",
-                "folder": "tema-1.pdf"
+                "nombre": "cedula",
+                "path": "tema-1.pdf"
             },
             {
                 "id": 2,
-                "nombre": "pokemon",
-                "folder": "tema-2.mp4"
-            }
-        ]
-    },
-    {
-        "id": 2,
-        "folder": 1,
-        "temas": [
-            {
-                "id": 1,
-                "nombre": "medio ambiente",
-                "folder": "tema-1.pdf"
+                "nombre": "video de pokemon",
+                "path": "tema-2.mp4"
             },
             {
-                "id": 2,
-                "nombre": "pokemon",
-                "folder": "tema-2.mp4"
+                "id": 3,
+                "nombre": "imagen demo",
+                "path": "tema-3.jpg"
             }
         ]
     }

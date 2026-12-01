@@ -161,6 +161,10 @@ function eliminarTodo(){
 
 function guardarCurso(btn){
     //btn.disabled = true
+    //mirar nombres de los contenidos
+    for(i = 0;i<contenidos_data.length;i++){
+        contenidos_data[i].nombre = String(getE('contenido-inp-'+contenidos_data[i].id).value)
+    }
     
     var nombre_val = getE('nombre-inp').value
     var descripcion_val = getE('descripcion-inp').value
@@ -344,9 +348,8 @@ function guardarCurso4(ids_collection){
     });
 }
 
-//function guardarCurso5(ids_collection){
-function guardarCurso5(){
-    var ids_collection = [1,2]
+//function guardarCurso5(){var ids_collection = [1,2]
+function guardarCurso5(ids_collection){
     var arr_ids = []
     for(var c = 0;c<contenidos_data.length;c++){
         arr_ids.push(contenidos_data[c].id)
@@ -378,7 +381,7 @@ function guardarCurso5(){
                 openModalAlert({
                     status:'warning',
                     title:'Algo salió mal',
-                    text:'No se pudo guardar la imagen del curso'
+                    text:'No se pudo guardar los contenidos del curso'
                 })
             }
         },
@@ -387,12 +390,10 @@ function guardarCurso5(){
             openModalAlert({
                 status:'warning',
                 title:'Algo salió mal',
-                text:'Ocurrió un error guardando la imagen del curso'
+                text:'Ocurrió un error guardando los contenidos del curso'
             })
         }
     });
-    
-    
 }
 
 //////////////////////////////////

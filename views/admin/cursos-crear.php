@@ -325,7 +325,6 @@
                                         <p class="text">No hay usuarios registrados</p>
                                         <?php } ?>
                                     </div>
-                                    
                                 </div>
                             </div>
                         </div>
@@ -372,8 +371,8 @@
                     <div class="hr"></div>
 
                     <div class="col-right">
-                        <button type="button" class="boton-principal" onclick="guardarCurso5(this)">
-                        <!--<button type="button" class="boton-principal" onclick="guardarCurso(this)">-->
+                        <button type="button" class="boton-principal" onclick="guardarCurso(this)">
+                        <!--<button type="button" class="boton-principal" onclick="guardarCurso5(this)">-->
                         <!--<button type="button" class="boton-principal" onclick="enviarCorreoFacilitadores()">-->
                             <span>Guardar curso</span>
                         </button>
@@ -394,7 +393,6 @@
     <script src="<?php echo $base ?>public/curso-crear/scripts/calendario.js"></script>
     <script src="<?php echo $base ?>public/curso-crear/scripts/cursos-form.js"></script>
     <script src="<?php echo $base ?>public/curso-crear/scripts/cursos-crear.js"></script>
-
     <script>
         var sedes_data = []
         <?php foreach($headquarters as $headquarter){?>
@@ -552,8 +550,15 @@
         window.onload = function(){
             setDropdown()
             setCalendario('curso-presencial-calendario')
-            getE('current-mes-txt').innerHTML = meses[current_mes].m            
+            getE('current-mes-txt').innerHTML = meses[current_mes].m
         }
+
+        var contenidos_data = [{
+            id:1,
+            nombre:"",
+            file:false,
+            heredado:false
+        }]
         
     </script>
 </body>

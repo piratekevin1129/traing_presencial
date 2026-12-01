@@ -90,12 +90,6 @@ function clickContenido(c){
     getE('step-body-container-'+c).className = 'step-container-on'
 }
 
-var contenidos_data = [{
-    id:1,
-    nombre:"",
-    file:false
-}]
-
 function findContenido(id){
     var indx = -1
     for(var c = 0;c<contenidos_data.length;c++){
@@ -138,9 +132,9 @@ function agregarContenido(){
     contenidos_data.push({
         id:new_id,
         nombre:"",
-        file:false
+        file:false,
+        heredado:false
     })
-    getE('contenidos_ids').value = String(contenidos_data.length)
 }
 
 function updateFileContent(id,inpu,event){

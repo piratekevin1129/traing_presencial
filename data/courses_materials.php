@@ -11,7 +11,7 @@ foreach($courses_materials_file_data as $cmd){
         array_push($cmd_temas,array(
             'id'=>$cmd_tema['id'],
             'nombre'=>$cmd_tema['nombre'],
-            'folder'=>$cmd_tema['folder']
+            'path'=>$cmd_tema['path']
         ));
     }
     array_push($courses_materials,array(

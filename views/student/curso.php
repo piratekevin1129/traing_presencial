@@ -82,13 +82,13 @@ if(!isset($_GET['courseid'])){
             materials.push({
                 id:Number(<?php echo $material['id']?>),
                 nombre:"<?php echo $material['nombre']?>",
-                folder:"<?php echo $material['folder']?>"
+                path:"<?php echo $material['path']?>"
             })
         <?php } ?>
 
         var item_activo = null
         function clickTema(ind,btn){
-            getE('curso-iframe').setAttribute("src",base+"public/cursos/"+curso_folder+"/content/"+materials[ind].folder)
+            getE('curso-iframe').setAttribute("src",base+"public/cursos/"+curso_folder+"/content/"+materials[ind].path)
             if(item_activo!=null){
                 item_activo.className = 'curso-menu-item'
             }

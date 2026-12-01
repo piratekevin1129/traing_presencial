@@ -37,6 +37,7 @@ $html.='<tr>';
     $html.='<td bgcolor="#FAFFE5">Hora</td>';
     $html.='<td bgcolor="#FAFFE5">Hora de inicio</td>';
     $html.='<td bgcolor="#FAFFE5">Hora de salida</td>';
+    $html.='<td bgcolor="#FAFFE5">Duración programada</td>';
     $html.='<td bgcolor="#FAFFE5">Sede</td>';
     $html.='<td bgcolor="#FAFFE5">Aula</td>';
     $html.='<td bgcolor="#FAFFE5">Dirección</td>';
@@ -108,6 +109,7 @@ foreach($courses_file_data as $curso_data){
         $html.='<td>'.$hora.'</td>';
         $html.='<td>'.$curso_data['inicio'].'</td>';
         $html.='<td>'.$curso_data['fin'].'</td>';
+        $html.='<td>'.$curso_data['tiempo'].' '.$curso_data['tiempo2'].'</td>';
         $html.='<td>'.$curso_data['sede'].'</td>';
         $html.='<td>'.$curso_data['aula'].'</td>';
         $html.='<td>'.$curso_data['direccion'].'</td>';

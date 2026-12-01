@@ -13,6 +13,9 @@ $teachers_file_data = json_decode($teachers_file,true);
 $courses_file = file_get_contents('../../data/db/courses.json');
 $courses_file_data = json_decode($courses_file,true);
 
+$courses_materials_file = file_get_contents('../../data/db/courses_materials.json');
+$courses_materials_file_data = json_decode($courses_materials_file,true);
+
 $meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
 if(isset($_GET['action'])){
@@ -345,7 +348,7 @@ if(isset($_GET['action'])){
             isset($_POST['contenidos-ids'])
         ) {
             $ids = explode(",",$_POST['curso-ids2']);
-            $contents_folder = '../../public/cursos/'.$ids[0].'/content/';
+            $contents_folder = $path.'public/cursos/'.$ids[0].'/content/';
             if (!file_exists($contents_folder)) {
                 mkdir($contents_folder, 0777, true);
             }
@@ -367,7 +370,7 @@ if(isset($_GET['action'])){
                     array_push($temas_data,array(
                         'id'=>(int)$tema,
                         'nombre'=>(string)$_POST['contenido-inp-'.$tema],
-                        'folder'=>$tema_fullname
+                        'path'=>$tema_fullname
                     ));
                 } else {
                     array_push($errores,'Error guardando el archivo: '.$tema);
@@ -392,6 +395,101 @@ if(isset($_GET['action'])){
             }else{
                 exit('{"status":"error","data":'.json_encode($errores).'}');
             }   
+        } else {
+            exit('{"status":"error","data":"no se encontraron los datos para guardar la imagen"}');
+        }
+    }else if($action=='updateCoursesContents'){
+        if(
+            isset($_POST['curso-ids2'])&&
+            isset($_POST['contenidos-ids'])&&
+            isset($_POST['heredado-ids'])
+        ) {
+            $heredado_ids = $_POST['heredado-ids'];
+            $id = $_POST['curso-ids2'];
+            $contents_folder = $path.'public/cursos/'.$id.'/content/';
+            if (!file_exists($contents_folder)) {
+                mkdir($contents_folder, 0777, true);
+            }
+
+            $temas = explode(",",$_POST['contenidos-ids']);
+            $errores = array();
+            $courses_materials_file_data = array();
+            $temas_data = array();
+
+            $courses_materials_ids = array_column($courses_materials_file_data, 'id');
+            $courses_materials_ind = array_search((int)$id, $courses_materials_ids);
+
+            $temas_originales = array();
+            $temas_originales_ids = array();
+            if($courses_materials_ind!==false){
+                $temas_originales = $courses_materials_file_data[$courses_materials_ind]['temas'];
+                $temas_originales_ids = array_column($temas_originales, 'id');
+
+                foreach($temas as $tema){
+                    //mirar si esta vacio
+                    if(
+                        !isset($_FILES['material-inp-'.$tema]) ||
+                        $_FILES['material-inp-'.$tema]['error'] === UPLOAD_ERR_NO_FILE
+                    ){
+                        //no existe, entonces vamos a duplicarlo del original
+                        //buscamos el id original
+                        $temas_originales_ind = array_search((int)$tema, $temas_originales_ids);
+                        if($temas_originales_ind!==false){
+                            $tema_fullname_ori = $path.'public/cursos/'.$heredado_ids.'/contents/'.$temas_originales[$temas_originales_ind]['path'];
+                            $tema_fullname = $temas_originales[$temas_originales_ind]['path'];
+                            $tema_final = $contents_folder.$tema_fullname;
+
+                            if (copy($tema_fullname_ori, $tema_final)) {
+                                array_push($temas_data,array(
+                                    'id'=>(int)$tema,
+                                    'nombre'=>(string)$_POST['contenido-inp-'.$tema],
+                                    'path'=>$tema_fullname
+                                ));
+                            } else {
+                                array_push($errores,'Error duplicando el archivo: '.$tema);
+                            }
+                        }else{
+                            array_push($errores,'No se encontró el tema original de :'.$tema['id']);
+                        }
+                    }else{
+                        //este si es uno nuevo
+                        $tema_name = 'tema-'.$tema;
+                        $tema_nombre = $_FILES['material-inp-'.$tema]['name'];
+                        $tema_ext = pathinfo($tema_nombre, PATHINFO_EXTENSION);
+                        $tema_fullname = $tema_name.'.'.$tema_ext;
+                        $tema_final = $contents_folder.$tema_fullname;
+
+                        if (move_uploaded_file($_FILES['material-inp-'.$tema]['tmp_name'], $tema_final)) {
+                            array_push($temas_data,array(
+                                'id'=>(int)$tema,
+                                'nombre'=>(string)$_POST['contenido-inp-'.$tema],
+                                'folder'=>$tema_fullname
+                            ));
+                        } else {
+                            array_push($errores,'Error guardando el archivo: '.$tema);
+                        }
+                    }
+                }
+
+                if(count($errores)==0){
+                    $courses_materials_file_data[$courses_materials_ind] = array(
+                        'id'=>$id,
+                        'folder'=>$id,
+                        'temas'=>$temas_data
+                    );
+                        
+                    $courses_materials_file_txt = json_encode($courses_materials_file_data);
+                    if(file_put_contents($path.'data/db/courses_materials.json',$courses_materials_file_txt)){
+                        exit('{"status":"success","data":""}');
+                    }else{
+                        exit('{"status":"error","data":"error guardando la data de los materiales"}');
+                    }
+                }else{
+                    exit('{"status":"error","data":'.json_encode($errores).'}');
+                }
+            }else{
+                exit('{"status":"error","data":"No se encontró el origen del curso"}');
+            }
         } else {
             exit('{"status":"error","data":"no se encontraron los datos para guardar la imagen"}');
         }
