@@ -565,8 +565,6 @@ if(isset($_GET['courseid'])){
             heredado:true
         })
         <?php } ?>
-
-        var contenidos_data_originales = Number(<?php echo count($course_material['temas'])?>)
         
     <?php } else {?>
         openModalAlert({

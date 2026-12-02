@@ -298,6 +298,7 @@
     flex: 1;
     text-overflow: ellipsis;
     overflow: hidden;
+    white-space: nowrap;
 }
 .file div{
     width: 18px;

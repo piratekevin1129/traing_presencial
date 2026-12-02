@@ -1,7 +1,7 @@
 [
     {
-        "id": 1,
-        "folder": 1,
+        "id": "1",
+        "folder": "1",
         "temas": [
             {
                 "id": 1,
@@ -9,14 +9,14 @@
                 "path": "tema-1.pdf"
             },
             {
-                "id": 2,
-                "nombre": "video de pokemon",
-                "path": "tema-2.mp4"
+                "id": 3,
+                "nombre": "sarlaft",
+                "path": "tema-3.jpg"
             },
             {
-                "id": 3,
-                "nombre": "imagen demo",
-                "path": "tema-3.jpg"
+                "id": 5,
+                "nombre": "riendo",
+                "path": "tema-5.mp4"
             }
         ]
     }

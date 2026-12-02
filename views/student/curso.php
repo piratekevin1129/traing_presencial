@@ -52,7 +52,7 @@ if(!isset($_GET['courseid'])){
     
     <div id="curso-container">
         <div id="curso-view">
-            <iframe src="#" id="curso-iframe" scrolling="no" border="0"></iframe>
+            <!--contenido aqui-->
         </div>
         <div id="curso-menu" class="curso-menu-on">
             <div class="curso-menu-toggle">
@@ -88,11 +88,27 @@ if(!isset($_GET['courseid'])){
 
         var item_activo = null
         function clickTema(ind,btn){
-            getE('curso-iframe').setAttribute("src",base+"public/cursos/"+curso_folder+"/content/"+materials[ind].path)
+            //verificar tipo
+            var nombre_splited = String(materials[ind].path).split(".")
+            var tipo_archivo = nombre_splited[1]
+            var app_content = "";
+            var app_url = base+"public/cursos/"+curso_folder+"/content/"+materials[ind].path
+
+            if(tipo_archivo=='mp4'){
+                app_content = '<video autoplay controls class="curso-video"><source type="video/mp4" src="'+app_url+'" /></video>'
+            }else if(tipo_archivo=='pdf'){
+                app_content = '<iframe class="curso-iframe" scrolling="no" border="0" src="'+app_url+'"></iframe>'
+            }else{
+                app_content = '<img class="curso-img" src="'+app_url+'" />'
+            }
+            getE('curso-view').innerHTML = app_content
+            
             if(item_activo!=null){
                 item_activo.className = 'curso-menu-item'
             }
-            btn.className = 'curso-menu-item active'
+            var btn_parent = btn.parentNode
+            btn_parent.className = 'curso-menu-item active'
+            item_activo = btn_parent
         }
 
         var menu_suffle = true

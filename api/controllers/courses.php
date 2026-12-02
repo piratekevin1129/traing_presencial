@@ -413,7 +413,6 @@ if(isset($_GET['action'])){
 
             $temas = explode(",",$_POST['contenidos-ids']);
             $errores = array();
-            $courses_materials_file_data = array();
             $temas_data = array();
 
             $courses_materials_ids = array_column($courses_materials_file_data, 'id');
@@ -432,24 +431,34 @@ if(isset($_GET['action'])){
                         $_FILES['material-inp-'.$tema]['error'] === UPLOAD_ERR_NO_FILE
                     ){
                         //no existe, entonces vamos a duplicarlo del original
-                        //buscamos el id original
+                        //siempre y cuando sea otro folder
                         $temas_originales_ind = array_search((int)$tema, $temas_originales_ids);
                         if($temas_originales_ind!==false){
-                            $tema_fullname_ori = $path.'public/cursos/'.$heredado_ids.'/contents/'.$temas_originales[$temas_originales_ind]['path'];
                             $tema_fullname = $temas_originales[$temas_originales_ind]['path'];
-                            $tema_final = $contents_folder.$tema_fullname;
 
-                            if (copy($tema_fullname_ori, $tema_final)) {
+                            if($heredado_ids!=$id){
+                                //buscamos el id original
+                                $tema_fullname_ori = $path.'public/cursos/'.$heredado_ids.'/content/'.$temas_originales[$temas_originales_ind]['path'];
+                                $tema_final = $contents_folder.$tema_fullname;
+    
+                                if (copy($tema_fullname_ori, $tema_final)) {
+                                    array_push($temas_data,array(
+                                        'id'=>(int)$tema,
+                                        'nombre'=>(string)$_POST['contenido-inp-'.$tema],
+                                        'path'=>$tema_fullname
+                                    ));
+                                } else {
+                                    array_push($errores,'Error duplicando el archivo: '.$tema);
+                                }
+                            }else{
                                 array_push($temas_data,array(
                                     'id'=>(int)$tema,
-                                    'nombre'=>(string)$_POST['contenido-inp-'.$tema],
+                                    'nombre'=>(string)$temas_originales[$temas_originales_ind]['nombre'],
                                     'path'=>$tema_fullname
                                 ));
-                            } else {
-                                array_push($errores,'Error duplicando el archivo: '.$tema);
                             }
                         }else{
-                            array_push($errores,'No se encontró el tema original de :'.$tema['id']);
+                            array_push($errores,'No se encontró el tema original de :'.$tema);
                         }
                     }else{
                         //este si es uno nuevo
@@ -463,7 +472,7 @@ if(isset($_GET['action'])){
                             array_push($temas_data,array(
                                 'id'=>(int)$tema,
                                 'nombre'=>(string)$_POST['contenido-inp-'.$tema],
-                                'folder'=>$tema_fullname
+                                'path'=>$tema_fullname
                             ));
                         } else {
                             array_push($errores,'Error guardando el archivo: '.$tema);

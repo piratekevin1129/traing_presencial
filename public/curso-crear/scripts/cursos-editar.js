@@ -17,6 +17,10 @@ function createCharlas(){
 
 function actualizarCurso(btn){
     //btn.disabled = true
+    //mirar nombres de los contenidos
+    for(i = 0;i<contenidos_data.length;i++){
+        contenidos_data[i].nombre = String(getE('contenido-inp-'+contenidos_data[i].id).value)
+    }
     
     var nombre_val = getE('nombre-inp').value
     var descripcion_val = getE('descripcion-inp').value
@@ -35,45 +39,65 @@ function actualizarCurso(btn){
             text:'Por favor asegúrate de diligenciar:<br>• Un nombre<br>Fecha para el curso'
         })
     }else{
-        setLoader()
-        $.ajax({
-            method: 'POST',
-            url: base+'api/controllers/courses.php?action=updateCourse',
-            data: {
-                courseid:curso_ids,
-                nombre:nombre_val,
-                descripcion:descripcion_val,
-                tiempo:parseInt(tiempo_inp),
-                tiempo2:tiempo2_sel,
-                encargados:JSON.stringify(encargados_list),
-                charlas:JSON.stringify(charlas_data)
-            },
-            success: function(response){
-                var response_data = JSON.parse(response)
-                if(response_data.status=='success'){
-                    //guardar usuarios registrados
-                    actualizarCurso2()
-                }else{
+        //validar contenidos
+        var archivos_vacios = 0
+        for(i = 0;i<contenidos_data.length;i++){
+            if(is_empty(contenidos_data[i].nombre)){
+                archivos_vacios++
+            }else{
+                if(!contenidos_data[i].file){
+                    if(!contenidos_data[i].heredado){
+                        archivos_vacios++
+                    }
+                }
+            }
+        }
+
+        if(archivos_vacios>0){
+            openModalAlert({
+                status:'warning',
+                title:'Contenidos vacios',
+                text:'Verifica que todos los temas en la sección de <span>Contenidos</span> tengan su respectivo material de estudio (pdf, video, excel, otro) y nombre'
+            })
+        }else{
+            setLoader()
+            $.ajax({
+                method: 'POST',
+                url: base+'api/controllers/courses.php?action=updateCourse',
+                data: {
+                    courseid:curso_ids,
+                    nombre:nombre_val,
+                    descripcion:descripcion_val,
+                    tiempo:parseInt(tiempo_inp),
+                    tiempo2:tiempo2_sel,
+                    encargados:JSON.stringify(encargados_list),
+                    charlas:JSON.stringify(charlas_data)
+                },
+                success: function(response){
+                    var response_data = JSON.parse(response)
+                    if(response_data.status=='success'){
+                        //guardar usuarios registrados
+                        actualizarCurso2()
+                    }else{
+                        unsetLoader()
+                        openModalAlert({
+                            status:'warning',
+                            title:'Algo salió mal',
+                            text:'No se pudo actualizar el curso'
+                        })
+                    }
+                },
+                error: function(xhr, status, error){
                     unsetLoader()
                     openModalAlert({
                         status:'warning',
                         title:'Algo salió mal',
-                        text:'No se pudo actualizar el curso'
+                        text:'Ocurrió un error tratando de actualizar el curso'
                     })
                 }
-            },
-            error: function(xhr, status, error){
-                unsetLoader()
-                openModalAlert({
-                    status:'warning',
-                    title:'Algo salió mal',
-                    text:'Ocurrió un error tratando de actualizar el curso'
-                })
-            }
-        })
+            })
+        }
     }
-
-
 }
 
 function actualizarCurso2(){
@@ -99,7 +123,7 @@ function actualizarCurso2(){
             if(response_data.status=='success'){
                 //guardar imagen
                 if(imagen_val.files.length<=0){
-                    actualizarFinal()
+                    actualizarCurso4()
                 }else{
                     actualizarCurso3()
                 }
@@ -159,39 +183,27 @@ function actualizarCurso3(){
 function actualizarCurso4(){
     //actualizar contenidos
     
-    //mirar si eliminó contenidos
-    if(contenidos_data_originales!=contenidos_data){
-        //verificar si hay contenidos nuevos
-        var contenidos_nuevos = 0
-        for(i = 0;i<contenidos_data.length;i++){
-            if(!contenidos_data[i].heredado){
-                contenidos_nuevos++
-            }
-        }
-    
-        if(contenidos_nuevos>0){
-            //mirar si hay contenidos editados
-            var contenidos_editados = 0
-            for(i = 0;i<contenidos_data.length;i++){
-                if(contenidos_data[i].heredado){
-                    if(contenidos_data[i].file){
-                        //es heredado y hay un archivo nuevo
-                        contenidos_editados++
-                    }
-                }
-            }
-
-            if(contenidos_editados>0){
-                actualizarCurso5()
-            }else{
-                actualizarFinal()
-            }
+    //verificar si hay contenidos nuevos, si editó alguno o si eliminó alguno
+    var contenidos_editados = 0
+    for(i = 0;i<contenidos_data.length;i++){
+        if(contenidos_data[i].heredado==false){
+            //si o si hay nuevos
+            contenidos_editados++
         }else{
-            actualizarFinal()
+            if(contenidos_data[i].file){
+                //es heredado y cambió un archivo
+                contenidos_editados++
+            }
         }
+    }
+    
+    if(contenidos_editados>0){
+        actualizarCurso5()
     }else{
+        console.log("no hay contenidos editados")
         actualizarFinal()
     }
+    
 }
 
 function actualizarCurso5(){

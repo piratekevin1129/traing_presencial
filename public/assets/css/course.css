@@ -9,7 +9,7 @@
     width: 250px;
     height: 100%;
     background-color: var(--blanco);
-    border-right: var(--azulclaro) solid 1px;
+    border-right: var(--grisclaro) solid 1px;
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
@@ -45,13 +45,15 @@
 .curso-menu-item{
     
 }
+.curso-menu-item{
+    border-top: var(--grisclaro) solid 1px;
+}
 .curso-menu-toggle button,
 .curso-menu-item button{
     width: 100%;
     height: auto;
     padding: 8px;
     cursor: pointer;
-    border-bottom: var(--azulclaro) solid 1px;
     background-color: var(--blanco);
 }
 .curso-menu-toggle button{
@@ -66,18 +68,24 @@
 .curso-menu-toggle button:hover{
     background-color: var(--menugray);
 }
+#curso-menu-items .active button{
+    background-color: var(--azulclaro) !important;
+}
 
 .curso-menu-toggle button img{
     display: block;
     width: 25px;
     height: 25px;
 
-    transition: transform 0.5s;
+    transition: transform 0.15s;
 }
 .curso-menu-item button span{
-    font-family: var(--fontmedium);
+    font-family: var(--fontsemibold);
     color: var(--verde);
     font-size: 1rem;
+}
+#curso-menu-items .active button span{
+    color: var(--blanco) !important;
 }
 
 .curso-menu-off .curso-menu-toggle button{
@@ -101,8 +109,9 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
+    background-color: var(--grisoscuro);
 }
-#curso-iframe{
+.curso-iframe{
     position: relative;
     width: 100%;
     height: 100%;
@@ -112,4 +121,24 @@
     box-sizing: border-box;
     overflow-x: auto;
     overflow-y: auto;
+}
+.curso-video{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    object-fit: contain;
+    object-position: center;
+}
+.curso-img{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    object-fit: contain;
+    object-position: center;
 }

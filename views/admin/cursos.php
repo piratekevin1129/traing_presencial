@@ -156,12 +156,12 @@ foreach($courses as $indx => $c){
                                     </td>
                                     <td>
                                         <?php if($course['status']==0){?>
-                                        <button class="boton-td2" onclick="iniciarCurso(<?php echo $course['id']?>)">
+                                        <button class="boton-td4" onclick="iniciarCurso(<?php echo $course['id']?>)">
                                             <img src="<?php echo $base ?>public/assets/images/button-link-icon.svg" />
                                             <span>Iniciar</span>
                                         </button>
                                         <?php } else if($course['status']==1){?>
-                                        <button class="boton-td2" onclick="finalizarCurso(<?php echo $course['id']?>)">
+                                        <button class="boton-td4" onclick="finalizarCurso(<?php echo $course['id']?>)">
                                             <img src="<?php echo $base ?>public/assets/images/button-link-icon.svg" />
                                             <span>Finalizar</span>
                                         </button>
