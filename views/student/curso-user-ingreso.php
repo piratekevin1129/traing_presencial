@@ -77,9 +77,9 @@ if(!$valid_session){
                                     <div class="accordion-content-col1">
                                         <div class="accordion-content-img">
                                             <?php 
-                                            $imgurl = '../../public/cursos/'.$course['id'].'/thumbnail.jpg';
+                                            $imgurl = '../../public/cursos/'.$course['img'].'/thumbnail.jpg';
                                             if(!file_exists($imgurl)){
-                                                $imgurl = '../../public/cursos/'.$course['id'].'/thumbnail.png';
+                                                $imgurl = '../../public/cursos/'.$course['img'].'/thumbnail.png';
                                             }
                                             ?>
                                             <img src="<?php echo $imgurl ?>" />

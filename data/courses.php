@@ -6,11 +6,11 @@ $courses_file_data = json_decode($courses_file,true);
 $courses = array();
 
 foreach($courses_file_data as $cd){
-    $imgurl = dirname(__DIR__).'/public/cursos/'.$cd['id'].'/thumbnail.jpg';
+    $imgurl = dirname(__DIR__).'/public/cursos/'.$cd['img'].'/thumbnail.jpg';
     $img = 'thumbnail.jpg';
     
     if(!file_exists($imgurl)){
-        $imgurl = dirname(__DIR__).'/public/cursos/'.$cd['id'].'/thumbnail.png';
+        $imgurl = dirname(__DIR__).'/public/cursos/'.$cd['img'].'/thumbnail.png';
         $img = 'thumbnail.png';
     }
 
@@ -18,7 +18,8 @@ foreach($courses_file_data as $cd){
         'id'=>$cd['id'],
         'nombre'=>$cd['nombre'],
         'descripcion'=>$cd['descripcion'],
-        'img'=>$img,
+        'img'=>$cd['img'],
+        'imgurl'=>$img,
         'fecha'=>$cd['fecha'],
         'fechaformat'=>$cd['fechaformat'],
         'sedeid'=>$cd['sedeid'],

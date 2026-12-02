@@ -2,11 +2,9 @@ https://qrcodecreator.com/
 https://share.google/aimode/bEFbpn1jqX8RiaFdf
 
 PRIORITARIOS:
-editar contenidos de crear curso
 modal de crear aula/facilitador/sede en caliente
 validar sede, aula y facilitador en la creación del curso, cuando se han eliminado
 validar duracion del curso que si sea entre 1 y 12 y 0 y 59
-exportar reporte correctamente en excel
 no se ve la imagen en la vista del estudiante
 
 NO TAN PRIORITARIOS:

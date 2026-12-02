@@ -149,7 +149,7 @@
         cursos_data.push({
             id:<?php echo $course['id']?>,
             nombre:"<?php echo $course['nombre']?>",
-            img:"<?php echo $course['img']?>",
+            img:"<?php echo $course['imgurl']?>",
             fecha:"<?php echo $course['fecha']?>"
         })
         <?php } ?>

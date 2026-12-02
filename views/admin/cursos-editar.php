@@ -43,7 +43,8 @@ if(isset($_GET['courseid'])){
             'id'=>$course['id'],
             'nombre'=>$course['nombre'],
             'descripcion'=>$course['descripcion'],
-            'img'=>"",
+            'img'=>$course['img'],
+            'imgurl'=>"",
             'fecha'=>$course['fecha'],
             'fechaformat'=>$course['fechaformat'],
             'sedeid'=>$course['sedeid'],
@@ -77,7 +78,7 @@ if(isset($_GET['courseid'])){
             $imgurl = '../../public/cursos/'.$course_data['id'].'/thumbnail.png';
         }
 
-        $course_data['img'] = $imgurl;
+        $course_data['imgurl'] = $imgurl;
 
         foreach($courses_users as $cu){
             if($course_data['id']==$cu['id']){
@@ -237,10 +238,10 @@ if(isset($_GET['courseid'])){
                                         <div class="imagen-curso-default">
                                             <img src="<?php echo $base ?>public/assets/images/button-image-icon.svg" />
                                         </div>
-                                        <?php if($course_data['img']==""){?>
+                                        <?php if($course_data['imgurl']==""){?>
                                         <img class="imagen-curso-img-off" id="imagen-curso-img" src="" />
                                         <?php }else{?>
-                                        <img class="imagen-curso-img-on" id="imagen-curso-img" src="<?php echo $course_data['img']?>" />
+                                        <img class="imagen-curso-img-on" id="imagen-curso-img" src="<?php echo $course_data['imgurl']?>" />
                                         <?php }?>
                                         <form id="curso-img-form" enctype="multipart/form-data">
                                             <input id="imagen-inp" type="file" name="curso-img" accept=".png,.jpeg,.jpg" onchange="updateCourseImage(event)" />

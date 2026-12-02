@@ -16,32 +16,33 @@ $courses_users_file_data = json_decode($courses_users_file,true);
 
 //////////////////////////////
 
-$filename = "reporte_cursos_".date('Y-m-d').".xls";
+require_once 'plugins/excel/SimpleXLSXGen.php';
+
+$filename = "reporte_cursos_".date('Y-m-d').".xlsx";
 /*header("Content-Type: application/vnd.ms-excel; charset=utf-8");
 header("Content-Disposition: attachment; filename=\"$filename\"");
 header("Cache-Control: max-age=0");
 echo "\xEF\xBB\xBF";*/
 
-$html = '';
-
-$html.='<table style="font-family: Arial;" border="1" cellspacing="0">';
-$html.='<tr>';
-    $html.='<td bgcolor="#FAFFE5">Id</td>';
-    $html.='<td bgcolor="#FAFFE5">Nombre</td>';
-    $html.='<td bgcolor="#FAFFE5">Descripcion</td>';
-    $html.='<td bgcolor="#FAFFE5">Usuarios matriculados</td>';
-    $html.='<td bgcolor="#FAFFE5">Ingresos</td>';
-    $html.='<td bgcolor="#FAFFE5">Salidas</td>';
-    $html.='<td bgcolor="#FAFFE5">Facilitador</td>';
-    $html.='<td bgcolor="#FAFFE5">Fecha</td>';
-    $html.='<td bgcolor="#FAFFE5">Hora</td>';
-    $html.='<td bgcolor="#FAFFE5">Hora de inicio</td>';
-    $html.='<td bgcolor="#FAFFE5">Hora de salida</td>';
-    $html.='<td bgcolor="#FAFFE5">Duración programada</td>';
-    $html.='<td bgcolor="#FAFFE5">Sede</td>';
-    $html.='<td bgcolor="#FAFFE5">Aula</td>';
-    $html.='<td bgcolor="#FAFFE5">Dirección</td>';
-$html.='</tr>';
+$excel = array(
+    array(
+        '<b>Id</b>',
+        '<b>Nombre</b>',
+        '<b>Descripcion</b>',
+        '<b>Usuarios matriculados</b>',
+        '<b>Ingresos</b>',
+        '<b>Salidas</b>',
+        '<b>Facilitador</b>',
+        '<b>Fecha</b>',
+        '<b>Hora</b>',
+        '<b>Hora de inicio</b>',
+        '<b>Hora de salida</b>',
+        '<b>Duración programada</b>',
+        '<b>Sede</b>',
+        '<b>Aula</b>',
+        '<b>Dirección</b>',
+    )
+);
 
 foreach($courses_file_data as $curso_data){
     $curso_data['usuarios'] = 0;
@@ -96,28 +97,27 @@ foreach($courses_file_data as $curso_data){
     $fecha = $fecha_format[0];
     $hora = $fecha_format[1];
 
-    $html.='<tr>';
-        $html.='<td>'.$curso_data['id'].'</td>';
-        $html.='<td>'.$curso_data['nombre'].'</td>';
-        $html.='<td>'.$curso_data['descripcion'].'</td>';
-        $html.='<td>'.$curso_data['usuarios'].'</td>';
-        $html.='<td>'.$curso_data['ingresos'].'</td>';
-        $html.='<td>'.$curso_data['salidas'].'</td>';
-        $html.='<td>'.$curso_data['facilitador'].'</td>';
-            
-        $html.='<td>'.$fecha.'</td>';
-        $html.='<td>'.$hora.'</td>';
-        $html.='<td>'.$curso_data['inicio'].'</td>';
-        $html.='<td>'.$curso_data['fin'].'</td>';
-        $html.='<td>'.$curso_data['tiempo'].' '.$curso_data['tiempo2'].'</td>';
-        $html.='<td>'.$curso_data['sede'].'</td>';
-        $html.='<td>'.$curso_data['aula'].'</td>';
-        $html.='<td>'.$curso_data['direccion'].'</td>';
-    $html.='</tr>';    
-
+    array_push($excel,array(
+        $curso_data['id'],
+        $curso_data['nombre'],
+        $curso_data['descripcion'],
+        $curso_data['usuarios'],
+        $curso_data['ingresos'],
+        $curso_data['salidas'],
+        $curso_data['facilitador'],
+        $fecha,
+        $hora,
+        $curso_data['inicio'],
+        $curso_data['fin'],
+        $curso_data['tiempo'].' '.$curso_data['tiempo2'],
+        $curso_data['sede'],
+        $curso_data['aula'],
+        $curso_data['direccion'],
+    ));
 }
 
-$html.='</table>';
-echo $html;
+$xlsx = Shuchkin\SimpleXLSXGen::fromArray($excel);
+//$xlsx->saveAs('usuarios.xlsx'); // Guarda en el servidor
+$xlsx->downloadAs($filename);
 
 ?>
