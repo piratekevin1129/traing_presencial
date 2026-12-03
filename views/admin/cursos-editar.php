@@ -10,6 +10,7 @@ $course_data = array(
     'nombre'=>"",
     'descripcion'=>"",
     'img'=>"",
+    'imgurl'=>"",
     'hora'=>0,
     'minutos'=>0,
     'horario'=>"",
@@ -39,24 +40,21 @@ if(isset($_GET['courseid'])){
     $c = findCourse($_GET['courseid']);
     if($c>=0){
         $course = $courses[$c];
-        $course_data = array(
-            'id'=>$course['id'],
-            'nombre'=>$course['nombre'],
-            'descripcion'=>$course['descripcion'],
-            'img'=>$course['img'],
-            'imgurl'=>"",
-            'fecha'=>$course['fecha'],
-            'fechaformat'=>$course['fechaformat'],
-            'sedeid'=>$course['sedeid'],
-            'aulaid'=>$course['aulaid'],
-            'facilitadorid'=>$course['facilitadorid'],
-            'status'=>$course['status'],
-            'tiempo'=>$course['tiempo'],
-            'tiempo2'=>$course['tiempo2'],
-            'encargados'=>$course['encargados'],
-            'users'=>array()
-        );
-
+        
+        $course_data['id'] = $course['id'];
+        $course_data['nombre'] = $course['nombre'];
+        $course_data['descripcion'] = $course['descripcion'];
+        $course_data['img'] = $course['img'];
+        $course_data['fecha'] = $course['fecha'];
+        $course_data['fechaformat'] = $course['fechaformat'];
+        $course_data['sedeid'] = $course['sedeid'];
+        $course_data['aulaid'] = $course['aulaid'];
+        $course_data['facilitadorid'] = $course['facilitadorid'];
+        $course_data['status'] = $course['status'];
+        $course_data['tiempo'] = $course['tiempo'];
+        $course_data['tiempo2'] = $course['tiempo2'];
+        $course_data['encargados'] = $course['encargados'];
+        
         $fecha1 = explode(" ",$course['fechaformat']);
         $fecha2 = explode("-",$fecha1[0]);
         $fecha3 = explode(":",$fecha1[1]);
@@ -73,9 +71,9 @@ if(isset($_GET['courseid'])){
             $course_data['horario'] = 'am';
         }
 
-        $imgurl = '../../public/cursos/'.$course_data['id'].'/thumbnail.jpg';
+        $imgurl = '../../public/cursos/'.$course_data['img'].'/thumbnail.jpg';
         if(!file_exists($imgurl)){
-            $imgurl = '../../public/cursos/'.$course_data['id'].'/thumbnail.png';
+            $imgurl = '../../public/cursos/'.$course_data['img'].'/thumbnail.png';
         }
 
         $course_data['imgurl'] = $imgurl;
@@ -191,14 +189,14 @@ if(isset($_GET['courseid'])){
                                             <div class="dropdown-list">
                                                 <div class="dropdown-list-item">
                                                     <label class="dropdown-list-radio">
-                                                        <p>Opción 1</p>
+                                                        <p>Héctor</p>
                                                         <input value="1" type="checkbox" name="encargado" />
                                                         <span></span>
                                                     </label>
                                                 </div>
                                                 <div class="dropdown-list-item">
                                                     <label class="dropdown-list-radio">
-                                                        <p>Opción 2</p>
+                                                        <p>Andrea</p>
                                                         <input value="2" type="checkbox" name="encargado" />
                                                         <span></span>
                                                     </label>

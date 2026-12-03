@@ -1,14 +1,1 @@
-[
-    {
-        "id": 1,
-        "users": [
-            {
-                "id": 1,
-                "status": 0,
-                "horaregistro": "",
-                "horaentrada": "",
-                "horasalida": ""
-            }
-        ]
-    }
-]
+[{"id":1,"users":[]},{"id":2,"users":[]},{"id":3,"users":[]},{"id":4,"users":[]}]

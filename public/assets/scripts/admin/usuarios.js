@@ -182,7 +182,7 @@ function registrarUsuario(){
             if(response_data.status=='success'){
                 //asignar cursos
                 if(editing_usuario){
-                    registrarUsuarioFinal()
+                    registrarUsuarioFinal(false)
                 }else{
                     registrarUsuario2(response_data.data)
                 }

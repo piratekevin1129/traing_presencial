@@ -82,14 +82,14 @@
                                             <div class="dropdown-list">
                                                 <div class="dropdown-list-item">
                                                     <label class="dropdown-list-radio">
-                                                        <p>Opción 1</p>
+                                                        <p>Héctor</p>
                                                         <input value="1" type="checkbox" name="encargado" />
                                                         <span></span>
                                                     </label>
                                                 </div>
                                                 <div class="dropdown-list-item">
                                                     <label class="dropdown-list-radio">
-                                                        <p>Opción 2</p>
+                                                        <p>Andrea</p>
                                                         <input value="2" type="checkbox" name="encargado" />
                                                         <span></span>
                                                     </label>

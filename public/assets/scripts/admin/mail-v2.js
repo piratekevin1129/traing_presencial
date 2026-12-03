@@ -43,7 +43,7 @@ function sendMailRegistro(p,docs){
     }
 
     console.log(docs)
-    /*$.ajax({
+    $.ajax({
         method: 'POST',
         url: base+'api/controllers/mail-v2.php?action='+action,
         data:{
@@ -72,5 +72,5 @@ function sendMailRegistro(p,docs){
             console.log("Error de servidor");
             console.log(xhr);
         }
-    })*/
+    })
 }

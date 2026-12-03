@@ -410,6 +410,7 @@ function confirmEnviarCorreo(){//correo con la agenda
 var facilitadores_charla = []
 
 function enviarCorreoFacilitadores(){
+    closeModalConfirm()
     facilitadores_charla = []
     setLoader()
     for(i = 0;i<charlas_data.length;i++){
@@ -551,7 +552,6 @@ function enviarCorreoFacilitadores(){
                 })
                 console.log(response_data)
             }
-            closeModalConfirm()
             unsetLoader()
         },
         error: function(xhr, status, error){

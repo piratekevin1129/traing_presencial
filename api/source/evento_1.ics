@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Traing Presencial//Calendario//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6b10f51d83d96@traingpresencial
+DTSTAMP:20261202T235037
+DTSTART;TZID=America/Bogota:20261204T101000
+DTEND;TZID=America/Bogota:20261204T121000
+SUMMARY:prueba
+DESCRIPTION:Charla generada desde TRAING PRESENCIAL
+LOCATION:cra 54a 14 (Antioquia - Medellín). Aula 1, piso 7 al lado del ascensor
+END:VEVENT
+BEGIN:VEVENT
+UID:6b10f51d89afc@traingpresencial
+DTSTAMP:20261202T235037
+DTSTART;TZID=America/Bogota:20261211T101000
+DTEND;TZID=America/Bogota:20261211T121000
+SUMMARY:prueba
+DESCRIPTION:Charla generada desde TRAING PRESENCIAL
+LOCATION:cra 54a 14 (Antioquia - Medellín). Aula 1, piso 7 al lado del ascensor
+END:VEVENT
+BEGIN:VEVENT
+UID:6b10f51d89b1d@traingpresencial
+DTSTAMP:20261202T235037
+DTSTART;TZID=America/Bogota:20261218T101000
+DTEND;TZID=America/Bogota:20261218T121000
+SUMMARY:prueba
+DESCRIPTION:Charla generada desde TRAING PRESENCIAL
+LOCATION:cra 54a 14 (Antioquia - Medellín). Aula 1, piso 7 al lado del ascensor
+END:VEVENT
+BEGIN:VEVENT
+UID:6b10f51d89b36@traingpresencial
+DTSTAMP:20261202T235037
+DTSTART;TZID=America/Bogota:20261225T101000
+DTEND;TZID=America/Bogota:20261225T121000
+SUMMARY:prueba
+DESCRIPTION:Charla generada desde TRAING PRESENCIAL
+LOCATION:cra 54a 14 (Antioquia - Medellín). Aula 1, piso 7 al lado del ascensor
+END:VEVENT
+END:VCALENDAR
