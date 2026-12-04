@@ -123,7 +123,7 @@ if(isset($_GET['action'])){
                             $horasalida2 = explode(" ",$horasalida)[1];
                         }
                         
-                        exit('{"status":"success","data":'.json_encode(array('status'=>$status,'horaentrada'=>$horaentrada2,'horasalida'=>$horasalida2)).'}');
+                        exit('{"status":"success","data":'.json_encode(array('status'=>(int)$status,'horaentrada'=>$horaentrada2,'horasalida'=>$horasalida2)).'}');
                     }
                 }else{
                     exit('{"status":"error","data":"usuario no encontrado '.$courses_users_data_ind.'"}');

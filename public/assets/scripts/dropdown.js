@@ -39,7 +39,7 @@ function getDropdownData(obj_name){
 function cleanDropdown(id_dropdown){
     //console.log(id_dropdown)
     var dropdown_box = getE(id_dropdown).getElementsByClassName('modal-dropdown-box')[0]
-    var dropdown_items = dropdown_box.getElementsByTagName('div')
+    var dropdown_items = dropdown_box.getElementsByClassName('modal-dropdown-item')
     for(var i = 0;i<dropdown_items.length;i++){
         dropdown_items[i].className = 'modal-dropdown-item'
     }

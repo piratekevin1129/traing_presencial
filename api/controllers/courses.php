@@ -178,7 +178,7 @@ if(isset($_GET['action'])){
                 'encargados'=>$encargados_curso
             ));
 
-            array_push($ids_collection,$id_curso);
+            array_push($ids_collection,(int)$id_curso);
             $initial_id++;
         }
         

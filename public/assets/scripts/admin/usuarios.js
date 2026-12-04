@@ -78,7 +78,7 @@ function addCursoList(ind,list){
     course_div.id = 'modal-curso-preview-'+cursos_data[ind].id+'_'+list
     var h = ''
     h+='<div class="modal-curso-preview-img">'
-        h+='<img src="'+base+'public/cursos/'+cursos_data[ind].id+'/'+cursos_data[ind].img+'" />'
+        h+='<img src="'+base+'public/cursos/'+cursos_data[ind].img+'/'+cursos_data[ind].imgurl+'" />'
     h+='</div>'
     h+='<div class="modal-curso-preview-info">'
         h+='<p id="modal-curso-name-txt">'+cursos_data[ind].nombre+'</p>'
@@ -97,6 +97,7 @@ function addCursoList(ind,list){
 }
 
 function removeCursoList(ind,list){
+    //console.log(ind,list)
     var item = getE('modal-curso-preview-'+cursos_data[ind].id+'_'+list)
     getE('modal-cursos-preview-'+list).removeChild(item)
 }
@@ -104,12 +105,12 @@ function removeCursoList(ind,list){
 ////////////////////////////////////////
 
 function agregarUsuario(btn){
-    getE('cursos-dropdown-1').style.display = 'block'
     openModal(btn,'modal-formulario-usuario')
 }
 
 var editing_usuario = false;
 var editing_usuario_id = 0;
+var editing_usuario_courses = [];
 
 function editarUsuario(){
     var item_selected = getRadioChecked('tabla-usuarios','usuario')
@@ -138,7 +139,47 @@ function editarUsuario(){
             getE('ciudad-txt').value = user_data.ciudad
             getE('empresa-txt').value = user_data.empresa
 
-            getE('cursos-dropdown-1').style.display = 'none'
+            //activar cursos en los que está inscrito
+            setLoader()
+            $.ajax({
+                url: base+'api/controllers/courses_users.php?action=getCoursesByUser',
+                method: 'POST',
+                data:{
+                    userid:editing_usuario_id
+                },
+                success: function(response){
+                    var response_data = JSON.parse(response)
+                    unsetLoader()
+                    if(response_data.status=='success'){
+                        var dropdown_box = getE('cursos-dropdown-1').getElementsByClassName('modal-dropdown-box')[0]
+                        var dropdown_items = dropdown_box.getElementsByClassName('modal-dropdown-item')
+
+                        for(i = 0;i<response_data.data.length;i++){
+                            var d_id = 'modal-dropdown-item-'+response_data.data[i].id
+                            var d_ind = -1
+                            for(j = 0;j<dropdown_items.length;j++){
+                                if(dropdown_items[j].id==d_id){
+                                    d_ind = j
+                                }
+                            }
+                            
+                            if(d_ind!=-1){
+                                dropdownClickItem(getE(d_id),d_ind,1)
+                            }
+                            editing_usuario_courses.push(response_data.data[i].id)
+                        }
+                    }else{
+                        console.log("error obteniendo los cursos")
+                        console.log(response)
+                    }
+                },
+                error: function(xhr, status, error) {
+                    unsetLoader()
+                    console.log("Error de servidor");
+                    console.log(xhr);
+                }
+            })
+
             openModal(null,'modal-formulario-usuario','Editar Usuario')
         }else{
             openModalAlert({
@@ -181,11 +222,7 @@ function registrarUsuario(){
             var response_data = JSON.parse(response)
             if(response_data.status=='success'){
                 //asignar cursos
-                if(editing_usuario){
-                    registrarUsuarioFinal(false)
-                }else{
-                    registrarUsuario2(response_data.data)
-                }
+                registrarUsuario2(response_data.data)
             }else{
                 unsetLoader()
                 openModalAlert({
@@ -203,26 +240,75 @@ function registrarUsuario(){
     })
 }
 
+
 function registrarUsuario2(new_id){
+    var collection = []
+    //lista de cursos escogidos
     var charlas_data = getDropdownData('cursos-dropdown-1')
-    if(charlas_data.length>0){
-        var collection = []
-        for(i = 0;i<charlas_data.length;i++){
-            collection.push({
-                id:charlas_data[i],
-                users:new_id
-            })
+    var matricular_usuario = false
+    var url = base+'api/controllers/courses_users.php?action=saveCoursesUsers'
+    
+    if(editing_usuario){
+        url = base+'api/controllers/courses_users.php?action=updateCoursesUser'
+        //mirar si modificó los cursos asignados
+        var charlas_editadas = false
+        if(editing_usuario_courses.length!=charlas_data.length){
+            charlas_editadas = true
+        }else{
+            for(i = 0;i<charlas_data.length;i++){
+                if(editing_usuario_courses.indexOf(charlas_data[i])==-1){
+                    charlas_editadas++
+                }
+            }
         }
+        if(!charlas_editadas){
+            //no editó ni agregó ni eliminó cursos
+            matricular_usuario = false
+        }else{
+            matricular_usuario = true
+            for(i = 0;i<cursos_data.length;i++){
+                if(charlas_data.indexOf(cursos_data[i].id)==-1){
+                    collection.push({
+                        id:cursos_data[i].id,
+                        selected:'no',
+                        users:new_id
+                    })
+                }else{
+                    collection.push({
+                        id:cursos_data[i].id,
+                        selected:'si',
+                        users:new_id
+                    })
+                }
+            }
+        }
+    }else{
+        if(charlas_data.length==0){
+            matricular_usuario = false
+        }else{
+            matricular_usuario = true
+            for(i = 0;i<charlas_data.length;i++){
+                collection.push({
+                    id:charlas_data[i],
+                    users:new_id
+                })
+            }
+        }
+    }
+
+    //console.log(matricular_usuario)
+    if(matricular_usuario){
+        console.log(collection)
         $.ajax({
             method: 'POST',
-            url: base+'api/controllers/courses_users.php?action=saveCoursesUsers',
+            url: url,
             data: {
                 datos:JSON.stringify(collection),
             },
             success: function(response){
                 var response_data = JSON.parse(response)
                 if(response_data.status=='success'){
-                    registrarUsuarioFinal()
+                    registrarUsuarioFinal(true)
                 }else{
                     unsetLoader()
                     openModalAlert({
@@ -242,28 +328,47 @@ function registrarUsuario2(new_id){
             }
         })
     }else{
-        registrarUsuarioFinal()
+        registrarUsuarioFinal(false)
     }
-    
 }
 
-function registrarUsuarioFinal(){
+function registrarUsuarioFinal(inscripcion){
     unsetLoader()
 
-    openModalAlert({
-        status:'success',
-        title:'¡Éxito!',
-        text:"El usuario se ha guardado correctamente",
-        action:'confirmEnviarCorreo'
-    });
+    if(inscripcion){
+        openModalAlert({
+            status:'success',
+            title:'¡Éxito!',
+            text:"El usuario se ha guardado correctamente",
+            action:'confirmMatricularCorreo'
+        });
+    }else{
+        openModalAlert({
+            status:'success',
+            title:'¡Éxito!',
+            text:"El usuario se ha guardado correctamente",
+            action:'confirmEnviarCorreo'
+        });
+    }
 }
 
-function confirmEnviarCorreo(){//singular
+function confirmEnviarCorreo(){
     closeModalAlert()
     openModalConfirm({
         title:'Enviar correo',
-        text:'¿Desea enviar un correo electrónico al usuario para notificar el registro?',
+        text:'¿Desea enviar un correo electrónico al usuario para notificar el registro a la plataforma?',
         actionok:'enviarCorreoRegistro',
+        paramsok:0,
+        actionko:'reloadPage'
+    })
+}
+
+function confirmMatricularCorreo(){//singular
+    closeModalAlert()
+    openModalConfirm({
+        title:'Enviar correo',
+        text:'¿Desea enviar un correo electrónico al usuario para notificar el registro a la plataforma y la inscripción a los cursos?',
+        actionok:'enviarCorreoMatricula',
         paramsok:0,
         actionko:'reloadPage'
     })
@@ -456,4 +561,5 @@ function closeModalIndividual(){
     closeModal()
     editing_usuario = false;
     editing_usuario_id = 0;
+    editing_usuario_courses = [];
 }

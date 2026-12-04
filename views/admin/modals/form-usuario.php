@@ -58,11 +58,12 @@
                 <button id="cursos-dropdown-1" class="modal-dropdown modal-dropdown-collapsed" onfocus="toggleDropdown(this,'on')" onblur="toggleDropdown(this,'off')">
                     <span>Agrega cursos</span>
                     <div class="modal-dropdown-box">
-                        <?php foreach($courses as $c=>$course){?>                            
+                        <?php foreach($courses as $c=>$course){?>
                             <div 
                                 onclick="dropdownClickItem(this,<?php echo $c; ?>,1)" 
                                 class="modal-dropdown-item" 
                                 data-value="<?php echo $course['id']?>"
+                                id="modal-dropdown-item-<?php echo $course['id']?>"
                             >
                                 <div></div>
                                 <p><?php echo $course['nombre']?></p>

@@ -14,7 +14,6 @@ definir un titulo y mensaje personalizado para el registro de usuarios
 
 
 NO TAN PRIORITARIOS:
-contenidos funcionales
 validar que todas las fechas del calendario tengan una hora, un facilitador y una sede
 paginador de usuarios
 

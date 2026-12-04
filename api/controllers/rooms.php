@@ -35,7 +35,7 @@ if(isset($_GET['action'])){
                 }else{
                     $rooms_file_data[$rooms_ind]['extra'] = $d['extra'];
                     $rooms_file_data[$rooms_ind]['sedeid'] = (int)$d['sedeid'];
-                    array_push($ids_collection,$rooms_file_data[$rooms_ind]['id']);
+                    array_push($ids_collection,(int)$rooms_file_data[$rooms_ind]['id']);
                 }
             }
             $rooms_file_txt = json_encode($rooms_file_data);

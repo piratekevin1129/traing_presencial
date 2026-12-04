@@ -69,7 +69,7 @@ if(isset($_GET['action'])){
                     $users_file_data[$users_ind]['empresa'] = $d['empresa'];
                     $users_file_data[$users_ind]['correo'] = $d['correo_electronico'];
                     $users_file_data[$users_ind]['status'] = 0;
-                    array_push($ids_collection,$users_file_data[$users_ind]['id']);
+                    array_push($ids_collection,(int)$users_file_data[$users_ind]['id']);
                 }
             }
             $users_file_txt = json_encode($users_file_data);
@@ -84,6 +84,7 @@ if(isset($_GET['action'])){
     }else if($action=='updateUsers'){
         if(isset($_POST['users'])){
             $users_data = json_decode($_POST['users'],true);
+            $ids_collection = array();
 
             foreach($users_data as $u){
                 $indx = -1;
@@ -104,12 +105,14 @@ if(isset($_GET['action'])){
                     $users_file_data[$indx]['ciudad'] = $u['ciudad'];
                     $users_file_data[$indx]['empresa'] = $u['empresa'];
                     $users_file_data[$indx]['correo'] = $u['correo_electronico'];
+
+                    array_push($ids_collection,(int)$u['id']);
                 }
             }
     
             $users_file_txt = json_encode($users_file_data);
             if(file_put_contents($path.'data/db/users.json',$users_file_txt)){
-                exit('{"status":"success"}');
+                exit('{"status":"success","data":'.json_encode($ids_collection).'}');
             }else{
                 exit('{"status":"error","data":"error guardando el archivo"}');
             }

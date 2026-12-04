@@ -40,7 +40,7 @@ if(isset($_GET['action'])){
                     $headquarters_file_data[$headquarters_ind]['departamento'] = $d['departamento'];
                     $headquarters_file_data[$headquarters_ind]['ciudad'] = $d['ciudad'];
                     $headquarters_file_data[$headquarters_ind]['direccion'] = $d['direccion'];
-                    array_push($ids_collection,$headquarters_file_data[$headquarters_ind]['id']);
+                    array_push($ids_collection,(int)$headquarters_file_data[$headquarters_ind]['id']);
                 }
             }
             $headquarters_file_txt = json_encode($headquarters_file_data);

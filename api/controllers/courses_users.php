@@ -82,7 +82,7 @@ if(isset($_GET['action'])){
         $datos = json_decode($_POST['datos'],true);
 
         foreach($datos as $d){
-             //mirar si ya existe el curso, ya que esta funcion la usaran varias vistas
+            //mirar si ya existe el curso, ya que esta funcion la usaran varias vistas
             $curso_indx = -1;
             foreach($courses_users_file_data as $cu_ind => $cu){
                 if($cu['id']==$d['id']){
@@ -168,6 +168,76 @@ if(isset($_GET['action'])){
             }
         }else{
             exit('{"status":"error","data":"No cargaron los datos de los usuarios de este curso"}');
+        }
+    }else if($action=='updateCoursesUser'){
+        $datos = json_decode($_POST['datos'],true);
+
+        foreach($datos as $d){
+            //mirar si ya existe el curso, ya que esta funcion la usaran varias vistas
+            $curso_indx = -1;
+            foreach($courses_users_file_data as $cu_ind => $cu){
+                if($cu['id']==$d['id']){
+                    $curso_indx = $cu_ind;
+                    break;
+                }
+            }
+            
+            $users = array();
+            $date = new DateTime('now', new DateTimeZone('America/Bogota'));
+            $fecha = $date->format('Y-m-d H:i:s');
+
+            if($curso_indx==-1){
+                //solo agregamos uno, el de la posición 0
+                if($d['selected']=='si'){
+                    array_push($courses_users_file_data,array(
+                        'id'=>$d['id'],
+                        'users'=>array(
+                            'id'=>(int)$d['users'][0],
+                            'status'=>0,
+                            'horaregistro'=>$fecha,
+                            'horaentrada'=>"",
+                            'horasalida'=>""
+                        )
+                    ));
+                }
+            }else{
+                //si el curso ya esta registrado en courses_users, hay 2 caminos
+                
+                //primero sacamos la lista de usuarios sin el usuario a editar
+                $new_users = array();
+                foreach($courses_users_file_data[$curso_indx]['users'] as $uu){
+                    if($uu['id']!=$d['users'][0]){
+                        array_push($new_users,array(
+                            'id'=>$uu['id'],
+                            'status'=>$uu['status'],
+                            'horaregistro'=>$uu['horaregistro'],
+                            'horaentrada'=>$uu['horaentrada'],
+                            'horasalida'=>$uu['horasalida']
+                        ));
+                    }
+                }
+                //si esta seleccionado, lo registramos, si no pues nada
+                if($d['selected']=='si'){
+                    //agregar
+                    array_push($new_users,array(
+                        'id'=>$d['users'][0],
+                        'status'=>0,
+                        'horaregistro'=>$fecha,
+                        'horaentrada'=>"",
+                        'horasalida'=>""
+                    ));
+                }
+
+                $courses_users_file_data[$curso_indx]['users'] = $new_users;
+            }
+        }
+
+        $courses_users_file_txt = json_encode($courses_users_file_data);
+        if(file_put_contents($path.'data/db/courses_users.json',$courses_users_file_txt)){
+            //guardar los estudiantes
+            exit('{"status":"success","data":""}');
+        }else{
+            exit('{"status":"error","data":"error guardando el curso"}');
         }
     }else{
         exit('{"status":"error","data":"action not loaded"}');
