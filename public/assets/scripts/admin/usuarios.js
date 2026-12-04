@@ -1,4 +1,5 @@
 var usuarios_json = []
+var charlas_data = []
 
 function updateCursoFile(event){
     var inpu = getE('lista-usuarios-txt')
@@ -240,11 +241,10 @@ function registrarUsuario(){
     })
 }
 
-
 function registrarUsuario2(new_id){
     var collection = []
     //lista de cursos escogidos
-    var charlas_data = getDropdownData('cursos-dropdown-1')
+    charlas_data = getDropdownData('cursos-dropdown-1')
     var matricular_usuario = false
     var url = base+'api/controllers/courses_users.php?action=saveCoursesUsers'
     
@@ -352,7 +352,7 @@ function registrarUsuarioFinal(inscripcion){
     }
 }
 
-function confirmEnviarCorreo(){
+function confirmEnviarCorreo(){//singular
     closeModalAlert()
     openModalConfirm({
         title:'Enviar correo',
@@ -367,7 +367,7 @@ function confirmMatricularCorreo(){//singular
     closeModalAlert()
     openModalConfirm({
         title:'Enviar correo',
-        text:'¿Desea enviar un correo electrónico al usuario para notificar el registro a la plataforma y la inscripción a los cursos?',
+        text:'¿Desea enviar un correo electrónico al usuario para notificar la inscripción a los cursos?',
         actionok:'enviarCorreoMatricula',
         paramsok:0,
         actionko:'reloadPage'
@@ -473,7 +473,7 @@ function guardarUsuariosMasivo(){
 }
 
 function guardarUsuariosMasivo2(ids_collection){
-    var charlas_data = getDropdownData('cursos-dropdown-2')
+    charlas_data = getDropdownData('cursos-dropdown-2')
     if(charlas_data.length>0){
         var collection = []
         for(i = 0;i<charlas_data.length;i++){
@@ -495,7 +495,7 @@ function guardarUsuariosMasivo2(ids_collection){
             success: function(response){
                 var response_data = JSON.parse(response)
                 if(response_data.status=='success'){
-                    guardarUsuariosMasivoFinal()
+                    guardarUsuariosMasivoFinal(true)
                 }else{
                     unsetLoader()
                     openModalAlert({
@@ -515,20 +515,40 @@ function guardarUsuariosMasivo2(ids_collection){
             }
         })
     }else{
-        guardarUsuariosMasivoFinal()
+        guardarUsuariosMasivoFinal(false)
     }
     
 }
 
-function guardarUsuariosMasivoFinal(){
+function guardarUsuariosMasivoFinal(inscripcion){
     unsetLoader()
     
-    openModalAlert({
-        status:'success',
-        title:'¡Éxito!',
-        text:"Se han registrado los usuarios",
-        action:'confirmEnviarCorreo2'
-    });
+    if(inscripcion){
+        openModalAlert({
+            status:'success',
+            title:'¡Éxito!',
+            text:"Se han registrado los usuarios",
+            action:'confirmMatricularCorreo2'
+        });
+    }else{
+        openModalAlert({
+            status:'success',
+            title:'¡Éxito!',
+            text:"Se han registrado los usuarios",
+            action:'confirmEnviarCorreo2'
+        });
+    }
+}
+
+function confirmMatricularCorreo2(){//plural
+    closeModalAlert()
+    openModalConfirm({
+        title:'Enviar correo',
+        text:'¿Desea enviar un correo electrónico a los usuario para notificar la inscripción a los cursos?',
+        actionok:'enviarCorreoMatricula2',
+        paramsok:0,
+        actionko:'reloadPage'
+    })
 }
 
 function confirmEnviarCorreo2(){//plural

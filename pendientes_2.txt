@@ -5,11 +5,7 @@ PRIORITARIOS:
 modal de crear aula/facilitador/sede en caliente
 validar sede, aula y facilitador en la creación del curso, cuando se han eliminado
 validar duracion del curso que si sea entre 1 y 12 y 0 y 59
-no se ve la imagen en la vista del estudiante
-no enviar correo cuando se edita un usuario
-
 cuenta para el administrador solo con sus clases
-correo de notificacion de inscripción al curso
 definir un titulo y mensaje personalizado para el registro de usuarios
 
 
