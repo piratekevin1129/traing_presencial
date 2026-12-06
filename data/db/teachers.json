@@ -1,1 +1,14 @@
-[]
+[
+    {
+        "id": 1,
+        "nombre": "Kevin",
+        "apellido": "Gaviria",
+        "tipod": "cc",
+        "documento": "1017214406",
+        "ciudad": "Bello",
+        "empresa": "Virtual Colors",
+        "correo": "kevingaviria.1994@gmail.com",
+        "fecharegistro": "2026-12-06 18:18:08",
+        "status": 0
+    }
+]

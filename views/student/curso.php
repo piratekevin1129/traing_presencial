@@ -26,11 +26,9 @@ if(!isset($_GET['courseid'])){
         if($cc>=0){
             $course_materials = $courses_materials[$cc];
         }else{
-            //exitPage();
             exit("No se encontraron materiales");
         }
     //}else{
-        //exitPage();
         //exit("No se encontro el curso");
     //}
 ?>

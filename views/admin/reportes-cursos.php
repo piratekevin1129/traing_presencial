@@ -1,22 +1,28 @@
-<?php $menu_active = [6,1];?>
-<?php require('../../api/env.php');?>
-<?php require('../../data/courses.php');?>
-<?php require('../../data/courses_users.php');?>
-
 <?php 
-foreach($courses as $indx => $c){
-    
-    foreach($courses_users as $cu){
-        if($c['id']==$cu['id']){
-            $certificados = 0;
-            foreach($cu['users'] as $cu_u){
-                if($cu_u['status']==2){
-                    $certificados++;
+require('../../api/env.php');
+require('../../api/session_admin.php');
+
+if(!$valid_session){
+    exitLogin();
+}else{
+    $menu_active = [6,1];
+    require('../../data/courses.php');
+    require('../../data/courses_users.php');
+
+    foreach($courses as $indx => $c){
+        
+        foreach($courses_users as $cu){
+            if($c['id']==$cu['id']){
+                $certificados = 0;
+                foreach($cu['users'] as $cu_u){
+                    if($cu_u['status']==2){
+                        $certificados++;
+                    }
                 }
+                $courses[$indx]['registrados'] = count($cu['users']);
+                $courses[$indx]['certificados'] = $certificados;
+                break;
             }
-            $courses[$indx]['registrados'] = count($cu['users']);
-            $courses[$indx]['certificados'] = $certificados;
-            break;
         }
     }
 }

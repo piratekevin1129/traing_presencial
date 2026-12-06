@@ -1,46 +1,50 @@
-<?php $menu_active = [2,1];?>
-<?php require('../../api/env.php');?>
-<?php require('../../data/users.php');?>
-<?php require('../../data/courses.php');?>
-<?php require('../../data/headquarters.php');?>
-<?php require('../../data/rooms.php');?>
-<?php require('../../data/teachers.php');?>
-<?php require('../../data/courses_users.php');?>
 <?php 
+require('../../api/env.php');
+require('../../api/session_admin.php');
 
-//fill extra data for courses
-foreach($courses as $indx => $c){
-    foreach($headquarters as $h){
-        if($c['sedeid']==$h['id']){
-            $courses[$indx]['sede'] = $h['nombre'];
-            $courses[$indx]['direccion'] = $h['direccion'];
-            break;
+if(!$valid_session){
+    exitLogin();
+}else{
+    $menu_active = [2,1];
+    require('../../data/users.php');
+    require('../../data/courses.php');
+    require('../../data/headquarters.php');
+    require('../../data/rooms.php');
+    require('../../data/teachers.php');
+    require('../../data/courses_users.php');
+
+    //fill extra data for courses
+    foreach($courses as $indx => $c){
+        foreach($headquarters as $h){
+            if($c['sedeid']==$h['id']){
+                $courses[$indx]['sede'] = $h['nombre'];
+                $courses[$indx]['direccion'] = $h['direccion'];
+                break;
+            }
         }
-    }
 
-    foreach($rooms as $r){
-        if($c['aulaid']==$r['id']){
-            $courses[$indx]['aula'] = $r['nombre'];
-            break;
+        foreach($rooms as $r){
+            if($c['aulaid']==$r['id']){
+                $courses[$indx]['aula'] = $r['nombre'];
+                break;
+            }
         }
-    }
 
-    foreach($teachers as $t){
-        if($c['facilitadorid']==$t['id']){
-            $courses[$indx]['facilitador'] = $t['nombre'].' '.$t['apellido'];
-            break;
+        foreach($teachers as $t){
+            if($c['facilitadorid']==$t['id']){
+                $courses[$indx]['facilitador'] = $t['nombre'].' '.$t['apellido'];
+                break;
+            }
         }
-    }
 
-    foreach($courses_users as $cu){
-        if($c['id']==$cu['id']){
-            $courses[$indx]['registrados'] = count($cu['users']);
-            break;
+        foreach($courses_users as $cu){
+            if($c['id']==$cu['id']){
+                $courses[$indx]['registrados'] = count($cu['users']);
+                break;
+            }
         }
     }
 }
-
-
 ?>
 
 <!DOCTYPE html>

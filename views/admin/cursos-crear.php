@@ -1,9 +1,17 @@
-<?php $menu_active = [2,2];?>
-<?php require('../../api/env.php');?>
-<?php require('../../data/users.php');?>
-<?php require('../../data/teachers.php');?>
-<?php require('../../data/headquarters.php');?>
-<?php require('../../data/rooms.php');?>
+<?php 
+require('../../api/env.php');
+require('../../api/session_admin.php');
+
+if(!$valid_session){
+    exitLogin();
+}else{
+    $menu_active = [2,2];
+    require('../../data/users.php');
+    require('../../data/teachers.php');
+    require('../../data/headquarters.php');
+    require('../../data/rooms.php');
+}
+?>
 
 <!DOCTYPE html>
 <html lang="en">

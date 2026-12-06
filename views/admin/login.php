@@ -1,4 +1,13 @@
-<?php require('../../api/env.php');?>
+<?php 
+require('../../api/env.php');
+require('../../api/session_admin.php');
+
+if($valid_session){
+    header("Location: ../admin/cursos.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>

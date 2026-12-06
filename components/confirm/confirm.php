@@ -8,11 +8,11 @@
         <div class="confirm-botones-col">
             <button id="confirm-ok-btn" onclick="closeModalConfirm()">
                 <div></div>
-                <span>Aceptar</span>
+                <span>SI</span>
             </button>
             <button id="confirm-ko-btn" onclick="closeModalConfirm()">
                 <div></div>
-                <span>Cancelar</span>
+                <span>NO</span>
             </button>
         </div>
     </div>

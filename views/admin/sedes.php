@@ -1,6 +1,14 @@
-<?php $menu_active = [3,1];?>
-<?php require('../../api/env.php');?>
-<?php require('../../data/headquarters.php');?>
+<?php 
+require('../../api/env.php');
+require('../../api/session_admin.php');
+
+if(!$valid_session){
+    exitLogin();
+}else{
+    $menu_active = [3,1];
+    require('../../data/headquarters.php');
+}
+?>
 
 <!DOCTYPE html>
 <html lang="es">

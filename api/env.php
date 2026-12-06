@@ -5,8 +5,14 @@ $base = 'http://localhost/traing_presencial/project/';
 $path = '../../';
 
 function exitPage(){
+    global $base;
     //echo __DIR__;
-    header("Location: ../student/prelogin.php");
+    header("Location: ".$base."views/student/prelogin.php");
+    exit();
+}
+function exitLogin(){
+    global $base;
+    header("Location: ".$base."views/admin/login.php");
     exit();
 }
 ?>

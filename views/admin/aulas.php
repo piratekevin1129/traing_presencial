@@ -1,13 +1,19 @@
-<?php $menu_active = [4,1];?>
-<?php require('../../api/env.php');?>
-<?php require('../../data/rooms.php');?>
-<?php require('../../data/headquarters.php');?>
-
 <?php 
-foreach($rooms as $indx => $r){
-    foreach($headquarters as $h){
-        if($r['sedeid']==$h['id']){
-            $rooms[$indx]['sede'] = $h['nombre'];
+require('../../api/env.php');
+require('../../api/session_admin.php');
+
+if(!$valid_session){
+    exitLogin();
+}else{
+    $menu_active = [4,1];
+    require('../../data/rooms.php');
+    require('../../data/headquarters.php');
+
+    foreach($rooms as $indx => $r){
+        foreach($headquarters as $h){
+            if($r['sedeid']==$h['id']){
+                $rooms[$indx]['sede'] = $h['nombre'];
+            }
         }
     }
 }

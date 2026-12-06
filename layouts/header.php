@@ -6,6 +6,6 @@
         <img src="<?php echo $base ?>public/assets/images/logo.png" />
     </div>
     <div class="cerrar-sesion-container">
-        <a id="cerrar-sesion-btn" href="login.php">Cerrar Sesión</a>
+        <a id="cerrar-sesion-btn" href="<?php echo $base?>api/unsession_admin.php">Cerrar Sesión</a>
     </div>
 </header>

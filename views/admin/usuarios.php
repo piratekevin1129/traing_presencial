@@ -1,7 +1,15 @@
-<?php $menu_active = [1,1];?>
-<?php require('../../api/env.php');?>
-<?php require('../../data/users.php');?>
-<?php require('../../data/courses.php');?>
+<?php 
+require('../../api/env.php');
+require('../../api/session_admin.php');
+
+if(!$valid_session){
+    exitLogin();
+}else{
+    $menu_active = [1,1];
+    require('../../data/users.php');
+    require('../../data/courses.php');
+}
+?>
 
 <!DOCTYPE html>
 <html lang="es">

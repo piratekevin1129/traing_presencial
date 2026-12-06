@@ -19,7 +19,7 @@ function loginAdmin(action){
             success: function(response){
                 var response_data = JSON.parse(response)
                 if(response_data.status=='success'){
-                    window.location.href = './usuarios.php';
+                    window.location.href = './cursos.php';
                 }else{
                     openModalAlert({
                         status:'warning',

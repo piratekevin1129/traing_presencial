@@ -4,7 +4,7 @@ require('../../api/session.php');
 
 if(!$valid_session){
     //exit("sesion invalida ".$_SESSION['document'].'-'.$_SESSION['user_id'].'-'.$_SESSION['name'].'-'.$_SESSION['document'].'-'.$_SESSION['course_id']);
-    exit("sesion invalida");
+    exitPage();
 }else{
     require('../../data/courses.php');
     require('../../data/headquarters.php');

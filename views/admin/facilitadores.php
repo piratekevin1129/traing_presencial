@@ -1,6 +1,14 @@
-<?php $menu_active = [5,1];?>
-<?php require('../../api/env.php');?>
-<?php require('../../data/teachers.php');?>
+<?php 
+require('../../api/env.php');
+require('../../api/session_admin.php');
+
+if(!$valid_session){
+    exitLogin();
+}else{
+    $menu_active = [5,1];
+    require('../../data/teachers.php');
+}
+?>
 
 <!DOCTYPE html>
 <html lang="es">
