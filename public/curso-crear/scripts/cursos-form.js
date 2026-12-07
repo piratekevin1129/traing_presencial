@@ -165,6 +165,10 @@ function eliminarMaterial(id){
     }
 }
 
-function updateContenidosIds(){
-    
+function errorsToString(errores){
+    var errores_txt = ""
+    for(var e = 0;e<errores.length;e++){
+        errores_txt+=String("• "+errores[e]+".<br>")
+    }
+    return errores_txt
 }

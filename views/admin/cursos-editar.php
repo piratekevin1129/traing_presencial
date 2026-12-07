@@ -223,13 +223,13 @@ require('../../data/rooms.php');
                                     <div class="col-flex">
                                         <div class="col-tiempo">
                                             <div class="input">
-                                                <input id="tiempo-inp" placeholder="10" min="1" max="100" type="number" maxlength="3" autocomplete="off" name="tiempo" value="<?php echo $course_data['tiempo']?>" />
+                                                <input id="tiempo-inp" placeholder="10" min="1" max="99" type="number" maxlength="3" autocomplete="off" name="tiempo" value="<?php echo $course_data['tiempo']?>" />
                                                 <label id="tiempo-lab">Tiempo (1-12)</label>
                                             </div>
                                         </div>
                                         <div class="col-tiempo">
                                             <div class="select">
-                                                <select name="tiempo2" id="tiempo2-sel" onchange="changeDuracion()">
+                                                <select name="tiempo2" id="tiempo2-sel" onchange="changeDuracion(this)">
                                                     <option value="minutos">Minutos</option>
                                                     <option value="horas" selected>Horas</option>
                                                 </select>
@@ -282,7 +282,7 @@ require('../../data/rooms.php');
                                                     <div class="col-hora">
                                                         <div class="input">
                                                             <input id="minutos-inp" placeholder="30" min="0" max="59" type="number" maxlength="2" autocomplete="off" name="minutos" onchange="updateMinutos(this)" value="<?php echo $course_data['minutos']?>" />
-                                                            <label>Minutos (0-59)</label>
+                                                            <label>Minutos (1-59)</label>
                                                         </div>
                                                     </div>
                                                     <div class="col-hora">
@@ -526,7 +526,7 @@ require('../../data/rooms.php');
             if(sel.value=='horas'){
                 getE('tiempo-lab').innerHTML = 'Tiempo (1-12)'
             }else{
-                getE('tiempo-lab').innerHTML = 'Tiempo (0-59)'
+                getE('tiempo-lab').innerHTML = 'Tiempo (1-59)'
             }
         }
 

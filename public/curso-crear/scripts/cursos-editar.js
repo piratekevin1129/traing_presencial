@@ -29,74 +29,88 @@ function actualizarCurso(btn){
     var encargados_list = getDropdownItems('dropdown-encargado')
     var curso_ids = getE('curso_ids').value
     
-    if(
-        is_empty(nombre_val)||
-        charlas_data.length==0
-    ){
-        openModalAlert({
-            status:'warning',
-            title:'Campos sin diligenciar',
-            text:'Por favor asegúrate de diligenciar:<br>• Un nombre<br>Fecha para el curso'
-        })
+    var errores = new Array()
+
+    if(is_empty(nombre_val)){
+        errores.push("Escribe un nombre para el curso")
+    }
+    if(charlas_data.length==0){
+        errores.push("Asigna una fecha del calendario para el curso")
+    }
+
+    if(tiempo2_sel=='horas'){
+        if(tiempo_inp<1||tiempo_inp>12){
+            errores.push("El campo de duración del curso debe ser entre 1 y 12 horas")
+        }
     }else{
-        //validar contenidos
-        var archivos_vacios = 0
-        for(i = 0;i<contenidos_data.length;i++){
-            if(is_empty(contenidos_data[i].nombre)){
-                archivos_vacios++
-            }else{
-                if(!contenidos_data[i].file){
-                    if(!contenidos_data[i].heredado){
-                        archivos_vacios++
-                    }
+        if(tiempo_inp<1||tiempo_inp>99){
+            errores.push("El campo de duración del curso debe ser entre 1 y 99 minutos")
+        }
+    }
+
+    //validar contenidos
+    var archivos_vacios = 0
+    for(i = 0;i<contenidos_data.length;i++){
+        if(is_empty(contenidos_data[i].nombre)){
+            archivos_vacios++
+        }else{
+            if(!contenidos_data[i].file){
+                if(!contenidos_data[i].heredado){
+                    archivos_vacios++
                 }
             }
         }
+    }
 
-        if(archivos_vacios>0){
-            openModalAlert({
-                status:'warning',
-                title:'Contenidos vacios',
-                text:'Verifica que todos los temas en la sección de <span>Contenidos</span> tengan su respectivo material de estudio (pdf, video, excel, otro) y nombre'
-            })
-        }else{
-            setLoader()
-            $.ajax({
-                method: 'POST',
-                url: base+'api/controllers/courses.php?action=updateCourse',
-                data: {
-                    courseid:curso_ids,
-                    nombre:nombre_val,
-                    descripcion:descripcion_val,
-                    tiempo:parseInt(tiempo_inp),
-                    tiempo2:tiempo2_sel,
-                    encargados:JSON.stringify(encargados_list),
-                    charlas:JSON.stringify(charlas_data)
-                },
-                success: function(response){
-                    var response_data = JSON.parse(response)
-                    if(response_data.status=='success'){
-                        //guardar usuarios registrados
-                        actualizarCurso2()
-                    }else{
-                        unsetLoader()
-                        openModalAlert({
-                            status:'warning',
-                            title:'Algo salió mal',
-                            text:'No se pudo actualizar el curso'
-                        })
-                    }
-                },
-                error: function(xhr, status, error){
+    if(archivos_vacios>0){
+        errores.push("Verifica que todos los temas en la sección de <span>Contenidos</span> tengan su respectivo material de estudio (pdf, video, excel, otro) y nombre")        
+    }
+
+    if(errores.length>0){
+        var errores_txt = errorsToString(errores)
+        
+        openModalAlert({
+            status:'warning',
+            title:'Antes de guardar...',
+            text:errores_txt
+        })
+    }else{
+        setLoader()
+        $.ajax({
+            method: 'POST',
+            url: base+'api/controllers/courses.php?action=updateCourse',
+            data: {
+                courseid:curso_ids,
+                nombre:nombre_val,
+                descripcion:descripcion_val,
+                tiempo:parseInt(tiempo_inp),
+                tiempo2:tiempo2_sel,
+                encargados:JSON.stringify(encargados_list),
+                charlas:JSON.stringify(charlas_data)
+            },
+            success: function(response){
+                var response_data = JSON.parse(response)
+                if(response_data.status=='success'){
+                    //guardar usuarios registrados
+                    actualizarCurso2()
+                }else{
                     unsetLoader()
                     openModalAlert({
                         status:'warning',
                         title:'Algo salió mal',
-                        text:'Ocurrió un error tratando de actualizar el curso'
+                        text:'No se pudo actualizar el curso'
                     })
                 }
-            })
-        }
+            },
+            error: function(xhr, status, error){
+                unsetLoader()
+                openModalAlert({
+                    status:'warning',
+                    title:'Algo salió mal',
+                    text:'Ocurrió un error tratando de actualizar el curso'
+                })
+            }
+        })
     }
 }
 

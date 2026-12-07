@@ -1,1 +1,1 @@
-[]
+[{"id":1,"nombre":"Prueba","descripcion":"descripci\u00f3n","img":"1","fecha":"16 de Diciembre de 2026 - 19:30 pm","fechaformat":"2026-12-16 19:30:00","sedeid":1,"aulaid":1,"facilitadorid":1,"inicio":"","fin":"","status":0,"tiempo":2,"tiempo2":"horas","encargados":[1]},{"id":2,"nombre":"Prueba 1","descripcion":"","img":"2","fecha":"13 de Diciembre de 2026 - 17:00 pm","fechaformat":"2026-12-13 17:00:00","sedeid":1,"aulaid":1,"facilitadorid":2,"inicio":"","fin":"","status":0,"tiempo":50,"tiempo2":"minutos","encargados":[]}]

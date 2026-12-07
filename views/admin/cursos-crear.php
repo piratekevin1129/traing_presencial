@@ -122,7 +122,7 @@ if(!$valid_session){
                                         </div>
                                         <div class="col-tiempo">
                                             <div class="select">
-                                                <select name="tiempo2" id="tiempo2-sel" onchange="changeDuracion()">
+                                                <select name="tiempo2" id="tiempo2-sel" onchange="changeDuracion(this)">
                                                     <option value="minutos">Minutos</option>
                                                     <option value="horas" selected>Horas</option>
                                                 </select>
@@ -195,7 +195,7 @@ if(!$valid_session){
                                                     <div class="col-hora">
                                                         <div class="input">
                                                             <input id="minutos-inp" placeholder="30" min="0" max="59" type="number" maxlength="2" autocomplete="off" name="minutos" onchange="updateMinutos(this)" />
-                                                            <label>Minutos (0-59)</label>
+                                                            <label>Minutos (1-59)</label>
                                                         </div>
                                                     </div>
                                                     <div class="col-hora">
@@ -450,7 +450,7 @@ if(!$valid_session){
             if(sel.value=='horas'){
                 getE('tiempo-lab').innerHTML = 'Tiempo (1-12)'
             }else{
-                getE('tiempo-lab').innerHTML = 'Tiempo (0-59)'
+                getE('tiempo-lab').innerHTML = 'Tiempo (1-59)'
             }
         }
 

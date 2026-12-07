@@ -189,7 +189,7 @@
                     <div class="col-hora">
                         <div class="input">
                             <input id="minutos-modal-inp" placeholder="00" type="text" maxlength="2" autocomplete="off" name="minutos" />
-                            <label>Minutos (0-59)</label>
+                            <label>Minutos (1-59)</label>
                         </div>
                     </div>
                     <div class="col-hora">
