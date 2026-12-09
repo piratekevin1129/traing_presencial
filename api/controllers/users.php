@@ -40,36 +40,38 @@ if(isset($_GET['action'])){
             $ids_collection = array();
 
             foreach($datos as $d){
-                $users_ind = array_search((string)$d['documento'], $users_docs);
-                if($users_ind===false){
-                    $date = new DateTime('now', new DateTimeZone('America/Bogota'));
-                    $fecha = $date->format('Y-m-d H:i:s');
-                    array_push($users_file_data,array(
-                        'id'=>$new_id,
-                        'tipou'=>$d['tipo_trabajador'],
-                        'nombre'=>$d['nombre'],
-                        'apellido'=>$d['apellido'],
-                        'tipod'=>$d['tipo_documento'],
-                        'documento'=>(string)$d['documento'],
-                        'ciudad'=>$d['ciudad'],
-                        'empresa'=>$d['empresa'],
-                        'correo'=>$d['correo_electronico'],
-                        'fecharegistro'=>$fecha,
-                        'status'=>0
-                    ));
-                    array_push($ids_collection,$new_id);
-                    $new_id++;
-                }else{
-                    $users_file_data[$users_ind]['tipou'] = $d['tipo_trabajador'];
-                    $users_file_data[$users_ind]['nombre'] = $d['nombre'];
-                    $users_file_data[$users_ind]['apellido'] = $d['apellido'];
-                    $users_file_data[$users_ind]['tipod'] = $d['tipo_documento'];
-                    $users_file_data[$users_ind]['documento'] = (string)$d['documento'];
-                    $users_file_data[$users_ind]['ciudad'] = $d['ciudad'];
-                    $users_file_data[$users_ind]['empresa'] = $d['empresa'];
-                    $users_file_data[$users_ind]['correo'] = $d['correo_electronico'];
-                    $users_file_data[$users_ind]['status'] = 0;
-                    array_push($ids_collection,(int)$users_file_data[$users_ind]['id']);
+                if($d['correct']==true){
+                    $users_ind = array_search((string)$d['documento'], $users_docs);
+                    if($users_ind===false){
+                        $date = new DateTime('now', new DateTimeZone('America/Bogota'));
+                        $fecha = $date->format('Y-m-d H:i:s');
+                        array_push($users_file_data,array(
+                            'id'=>$new_id,
+                            'tipou'=>$d['tipo_trabajador'],
+                            'nombre'=>$d['nombre'],
+                            'apellido'=>$d['apellido'],
+                            'tipod'=>$d['tipo_documento'],
+                            'documento'=>(string)$d['documento'],
+                            'ciudad'=>$d['ciudad'],
+                            'empresa'=>$d['empresa'],
+                            'correo'=>$d['correo_electronico'],
+                            'fecharegistro'=>$fecha,
+                            'status'=>0
+                        ));
+                        array_push($ids_collection,$new_id);
+                        $new_id++;
+                    }else{
+                        $users_file_data[$users_ind]['tipou'] = $d['tipo_trabajador'];
+                        $users_file_data[$users_ind]['nombre'] = $d['nombre'];
+                        $users_file_data[$users_ind]['apellido'] = $d['apellido'];
+                        $users_file_data[$users_ind]['tipod'] = $d['tipo_documento'];
+                        $users_file_data[$users_ind]['documento'] = (string)$d['documento'];
+                        $users_file_data[$users_ind]['ciudad'] = $d['ciudad'];
+                        $users_file_data[$users_ind]['empresa'] = $d['empresa'];
+                        $users_file_data[$users_ind]['correo'] = $d['correo_electronico'];
+                        $users_file_data[$users_ind]['status'] = 0;
+                        array_push($ids_collection,(int)$users_file_data[$users_ind]['id']);
+                    }
                 }
             }
             $users_file_txt = json_encode($users_file_data);

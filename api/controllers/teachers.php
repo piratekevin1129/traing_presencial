@@ -25,34 +25,36 @@ if(isset($_GET['action'])){
         $ids_collection = array();
 
         foreach($datos as $d){
-            $teachers_ind = array_search((string)$d['documento'], $teachers_docs);
-            if($teachers_ind===false){
-                $date = new DateTime('now', new DateTimeZone('America/Bogota'));
-                $fecha = $date->format('Y-m-d H:i:s');
-                array_push($teachers_file_data,array(
-                    'id'=>$new_id,
-                    'nombre'=>$d['nombre'],
-                    'apellido'=>$d['apellido'],
-                    'tipod'=>$d['tipo_documento'],
-                    'documento'=>(string)$d['documento'],
-                    'ciudad'=>$d['ciudad'],
-                    'empresa'=>$d['empresa'],
-                    'correo'=>$d['correo_electronico'],
-                    'fecharegistro'=>$fecha,
-                    'status'=>0
-                ));
-                array_push($ids_collection,$new_id);
-                $new_id++;
-            }else{
-                $teachers_file_data[$teachers_ind]['nombre'] = $d['nombre'];
-                $teachers_file_data[$teachers_ind]['apellido'] = $d['apellido'];
-                $teachers_file_data[$teachers_ind]['tipod'] = $d['tipo_documento'];
-                $teachers_file_data[$teachers_ind]['documento'] = (string)$d['documento'];
-                $teachers_file_data[$teachers_ind]['ciudad'] = $d['ciudad'];
-                $teachers_file_data[$teachers_ind]['empresa'] = $d['empresa'];
-                $teachers_file_data[$teachers_ind]['correo'] = $d['correo_electronico'];
-                $teachers_file_data[$teachers_ind]['status'] = 0;
-                array_push($ids_collection,$teachers_file_data[$teachers_ind]['id']);
+            if($d['correct']==true){
+                $teachers_ind = array_search((string)$d['documento'], $teachers_docs);
+                if($teachers_ind===false){
+                    $date = new DateTime('now', new DateTimeZone('America/Bogota'));
+                    $fecha = $date->format('Y-m-d H:i:s');
+                    array_push($teachers_file_data,array(
+                        'id'=>$new_id,
+                        'nombre'=>$d['nombre'],
+                        'apellido'=>$d['apellido'],
+                        'tipod'=>$d['tipo_documento'],
+                        'documento'=>(string)$d['documento'],
+                        'ciudad'=>$d['ciudad'],
+                        'empresa'=>$d['empresa'],
+                        'correo'=>$d['correo_electronico'],
+                        'fecharegistro'=>$fecha,
+                        'status'=>0
+                    ));
+                    array_push($ids_collection,$new_id);
+                    $new_id++;
+                }else{
+                    $teachers_file_data[$teachers_ind]['nombre'] = $d['nombre'];
+                    $teachers_file_data[$teachers_ind]['apellido'] = $d['apellido'];
+                    $teachers_file_data[$teachers_ind]['tipod'] = $d['tipo_documento'];
+                    $teachers_file_data[$teachers_ind]['documento'] = (string)$d['documento'];
+                    $teachers_file_data[$teachers_ind]['ciudad'] = $d['ciudad'];
+                    $teachers_file_data[$teachers_ind]['empresa'] = $d['empresa'];
+                    $teachers_file_data[$teachers_ind]['correo'] = $d['correo_electronico'];
+                    $teachers_file_data[$teachers_ind]['status'] = 0;
+                    array_push($ids_collection,$teachers_file_data[$teachers_ind]['id']);
+                }
             }
         }
 

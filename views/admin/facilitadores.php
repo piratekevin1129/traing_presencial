@@ -170,6 +170,16 @@ if(!$valid_session){
             return ind
         }
 
+        function checkDocument(document,email){
+            var is_repeat = false
+            for(var i = 0;i<facilitadores_data.length;i++){
+                if(facilitadores_data[i].documento==String(document)||facilitadores_data[i].correo==String(email)){
+                    is_repeat = true
+                }
+            }
+            return is_repeat
+        }
+
     </script>
 </body>
 </html>

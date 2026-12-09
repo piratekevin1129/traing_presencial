@@ -1,1 +1,74 @@
-[{"id":1,"nombre":"Prueba","descripcion":"descripci\u00f3n","img":"1","fecha":"16 de Diciembre de 2026 - 19:30 pm","fechaformat":"2026-12-16 19:30:00","sedeid":1,"aulaid":1,"facilitadorid":1,"inicio":"","fin":"","status":0,"tiempo":2,"tiempo2":"horas","encargados":[1]},{"id":2,"nombre":"Prueba 1","descripcion":"","img":"2","fecha":"13 de Diciembre de 2026 - 17:00 pm","fechaformat":"2026-12-13 17:00:00","sedeid":1,"aulaid":1,"facilitadorid":2,"inicio":"","fin":"","status":0,"tiempo":50,"tiempo2":"minutos","encargados":[]},{"id":3,"nombre":"curso 3","descripcion":"descripci\u00f3n curso 3","img":"3","fecha":"09 de Diciembre de 2026 - 15:30 pm","fechaformat":"2026-12-09 15:30:00","sedeid":1,"aulaid":1,"facilitadorid":1,"inicio":"","fin":"","status":0,"tiempo":25,"tiempo2":"minutos","encargados":[1]},{"id":4,"nombre":"prueba 4","descripcion":"prueba 4","img":"4","fecha":"24 de Diciembre de 2026 - 12:00 pm","fechaformat":"2026-12-24 12:00:00","sedeid":1,"aulaid":1,"facilitadorid":2,"inicio":"","fin":"","status":0,"tiempo":90,"tiempo2":"minutos","encargados":[]}]
+[
+    {
+        "id": 1,
+        "nombre": "Prueba",
+        "descripcion": "descripci\u00f3n",
+        "img": "1",
+        "fecha": "16 de Diciembre de 2026 - 19:30 pm",
+        "fechaformat": "2026-12-16 19:30:00",
+        "sedeid": 1,
+        "aulaid": 1,
+        "facilitadorid": 1,
+        "inicio": "",
+        "fin": "",
+        "status": 0,
+        "tiempo": 2,
+        "tiempo2": "horas",
+        "encargados": [
+            1
+        ]
+    },
+    {
+        "id": 2,
+        "nombre": "Prueba 1",
+        "descripcion": "",
+        "img": "2",
+        "fecha": "13 de Diciembre de 2026 - 17:00 pm",
+        "fechaformat": "2026-12-13 17:00:00",
+        "sedeid": 1,
+        "aulaid": 1,
+        "facilitadorid": 2,
+        "inicio": "",
+        "fin": "",
+        "status": 0,
+        "tiempo": 50,
+        "tiempo2": "minutos",
+        "encargados": []
+    },
+    {
+        "id": 3,
+        "nombre": "curso 3",
+        "descripcion": "descripci\u00f3n curso 3",
+        "img": "3",
+        "fecha": "09 de Diciembre de 2026 - 15:30 pm",
+        "fechaformat": "2026-12-09 15:30:00",
+        "sedeid": 1,
+        "aulaid": 1,
+        "facilitadorid": 1,
+        "inicio": "",
+        "fin": "",
+        "status": 0,
+        "tiempo": 25,
+        "tiempo2": "minutos",
+        "encargados": [
+            1
+        ]
+    },
+    {
+        "id": 4,
+        "nombre": "prueba 4",
+        "descripcion": "prueba 4",
+        "img": "4",
+        "fecha": "24 de Diciembre de 2026 - 12:00 pm",
+        "fechaformat": "2026-12-24 12:00:00",
+        "sedeid": 1,
+        "aulaid": 1,
+        "facilitadorid": 2,
+        "inicio": "",
+        "fin": "",
+        "status": 0,
+        "tiempo": 90,
+        "tiempo2": "minutos",
+        "encargados": []
+    }
+]

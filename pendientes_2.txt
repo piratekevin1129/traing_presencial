@@ -16,7 +16,6 @@ paginador de usuarios
 NO HAY AFÁN:
 fusionar vista de sedes y aulas en una sola
 eliminar usuarios masivamente
-iluminar en previsualizacion los que se van a reemplazar
 cuadrar los break en foreach
 cuadrar ind e index
 lista de recomendaciones para el profesor

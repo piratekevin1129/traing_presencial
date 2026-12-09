@@ -21,6 +21,7 @@ if(isset($_GET['action'])){
                 $_SESSION['user_id'] = 'admin';
                 $_SESSION['role'] = 'admin';
                 $_SESSION['document'] = 'admin';
+                $_SESSION['user'] = 'Admin';
                 exit('{"status":"success","data":""}');
             } else {
                 //mirar si es facilitador
@@ -33,6 +34,7 @@ if(isset($_GET['action'])){
                         $_SESSION['user_id'] = $teacher_data['id'];
                         $_SESSION['role'] = 'facilitador';
                         $_SESSION['document'] = $teacher_data['documento'];
+                        $_SESSION['user'] = $teacher_data['nombre'];
                         exit('{"status":"success","data":""}');
                     }else{
                         exit('{"status":"error","data":"facilitador con datos incorrectos"}');

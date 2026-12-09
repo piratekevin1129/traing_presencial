@@ -35,7 +35,14 @@ function updateCursoFile(event){
                 ){
                     var h = ''
                     facilitadores_json.forEach((facilitador,indx) =>{
-                        h+='<tr>'
+                        //mirar si ya existe
+                        if(checkDocument(facilitador.documento,facilitador.correo_electronico)){
+                            h+='<tr class="tr-error">'
+                            facilitadores_json[indx].correct = false
+                        }else{
+                            h+='<tr>'
+                            facilitadores_json[indx].correct = true
+                        }
                             h+='<td>'+facilitador.nombre+' '+facilitador.apellido+'</td>'
                             h+='<td>'+facilitador.documento+'</td>'
                             h+='<td>'+facilitador.ciudad+'</td>'

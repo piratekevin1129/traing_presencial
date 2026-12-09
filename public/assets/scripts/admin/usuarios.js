@@ -37,7 +37,14 @@ function updateCursoFile(event){
                 ){
                     var h = ''
                     usuarios_json.forEach((user,indx) =>{
-                        h+='<tr>'
+                        //mirar si ya existe
+                        if(checkDocument(user.documento,user.correo_electronico)){
+                            h+='<tr class="tr-error">'
+                            usuarios_json[indx].correct = false
+                        }else{
+                            h+='<tr>'
+                            usuarios_json[indx].correct = true
+                        }
                             h+='<td>'+getTipoTrabajador(user.tipo_trabajador)+'</td>'
                             h+='<td>'+user.nombre+' '+user.apellido+'</td>'
                             h+='<td>'+user.documento+'</td>'

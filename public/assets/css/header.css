@@ -66,15 +66,18 @@ header{
 
 .cerrar-sesion-container{
     margin-left: auto;
-    display: block;
+    display: flex;
     width: fit-content;
-}
-
-#cerrar-sesion-btn{
     font-family: var(--fontmedium);
     font-size: 1rem;
     color: var(--traing);
+}
+.cerrar-sesion-container span{
+    margin-right: 10px;
+}
+#cerrar-sesion-btn{
     text-decoration: none;
+    margin-left: 10px;
 }
 #cerrar-sesion-btn:hover{
     text-decoration: underline;

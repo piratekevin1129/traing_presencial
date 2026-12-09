@@ -188,6 +188,16 @@ if(!$valid_session){
             return ind
         }
 
+        function checkDocument(document,email){
+            var is_repeat = false
+            for(var i = 0;i<usuarios_data.length;i++){
+                if(usuarios_data[i].documento==String(document)||usuarios_data[i].correo==String(email)){
+                    is_repeat = true
+                }
+            }
+            return is_repeat
+        }
+
         var tipos_trabajador = [{
             key:'e',value:'Estudiante'
         },{

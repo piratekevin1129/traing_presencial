@@ -246,12 +246,18 @@ modal-formulario-aula .modal-box{
 .modal-preview-table tbody tr:nth-child(odd){
     background-color: var(--menugray);
 }
+.modal-preview-table .tr-error{
+    background-color: #ffb8b8 !important;
+}
 .modal-preview-table tbody td{
     font-family: var(--fontmedium);
     font-size: 0.9rem;
     color: var(--traing);
     padding: 5px 10px;
     word-wrap: break-word;
+}
+.modal-preview-table .tr-error td{
+    color: var(--negro);
 }
 .modal-preview-table tbody td span{
     font-family: var(--fontbold);
