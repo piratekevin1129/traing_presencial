@@ -5,6 +5,8 @@ PRIORITARIOS:
 modal de crear aula/facilitador/sede en caliente
 validar sede, aula y facilitador en la creación del curso, cuando se han eliminado
 definir un titulo y mensaje personalizado para el registro de usuarios
+cifrar datos en links
+abrir qr en una nueva ventana
 
 NO TAN PRIORITARIOS:
 validar que todas las fechas del calendario tengan una hora, un facilitador y una sede

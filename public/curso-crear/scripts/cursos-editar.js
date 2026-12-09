@@ -48,23 +48,28 @@ function actualizarCurso(btn){
         }
     }
 
-    //validar contenidos
-    var archivos_vacios = 0
-    for(i = 0;i<contenidos_data.length;i++){
-        if(is_empty(contenidos_data[i].nombre)){
-            archivos_vacios++
-        }else{
-            if(!contenidos_data[i].file){
-                if(!contenidos_data[i].heredado){
-                    archivos_vacios++
+    if(contenidos_data.length==0){
+        //nunca va a llegar aqui, pero por si acaso
+        errores.push("Debes subir al menos 1 contenido (Imagen, PDF o video)")
+    }else{
+        //validar contenidos
+        var archivos_vacios = 0
+        for(i = 0;i<contenidos_data.length;i++){
+            if(is_empty(contenidos_data[i].nombre)){
+                archivos_vacios++
+            }else{
+                if(!contenidos_data[i].file){
+                    if(!contenidos_data[i].heredado){
+                        archivos_vacios++
+                    }
                 }
             }
         }
+        if(archivos_vacios>0){
+            errores.push("Verifica que todos los temas en la sección de <span>Contenidos</span> tengan su respectivo material de estudio (pdf, video, excel, otro) y nombre")
+        }
     }
 
-    if(archivos_vacios>0){
-        errores.push("Verifica que todos los temas en la sección de <span>Contenidos</span> tengan su respectivo material de estudio (pdf, video, excel, otro) y nombre")        
-    }
 
     if(errores.length>0){
         var errores_txt = errorsToString(errores)
@@ -266,6 +271,6 @@ function actualizarFinal(){
     openModalAlert({
         status:'success',
         title:'Curso actualizado con éxito!',
-        text:'Ya puedes ir a la sección de curso y descargar los códigos QR para la asistencia y finalización'
+        text:'Puedes ir a la sección "Lista de cursos" para ver todos los detalles'
     })
 }

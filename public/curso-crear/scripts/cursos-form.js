@@ -104,7 +104,10 @@ function agregarContenido(){
     var div = document.createElement('div')
     div.className = 'row-material'
     
-    var new_id = (contenidos_data[contenidos_data.length-1].id)+1
+    var new_id = 1
+    if(contenidos_data.length>0){
+        new_id = (contenidos_data[contenidos_data.length-1].id)+1
+    }
     div.id = 'contenido-content-'+new_id
 
     var h = ""

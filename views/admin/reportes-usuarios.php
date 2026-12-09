@@ -39,7 +39,7 @@ if(!$valid_session){
                     <div class="reportes-botones-container">
                         <a class="reporte-boton" href="./reportes-cursos.php">
                             <div style="mask: url(<?php echo $base ?>public/assets/images/reportes/cursos-btn-icon.svg);"></div>
-                            <span>Cursos creados</span>
+                            <span>Cursos</span>
                         </a>
                         <a class="reporte-boton reporte-boton-active" href="#">
                             <div style="mask: url(<?php echo $base ?>public/assets/images/reportes/estudiantes-btn-icon.svg);"></div>

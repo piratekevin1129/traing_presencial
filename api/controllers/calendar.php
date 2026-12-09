@@ -99,7 +99,7 @@ if(isset($_GET['action'])){
                         "content" => [
                             [
                                 "type" => "text/html",
-                                "value" => "<p>Usted ha sido asignado para dar la charla en los siguientes eventos. <br>Por favor descargue el archivo adjunto e impórtelo a su calendario para conocer toda la información</p>"
+                                "value" => "<p>Usted ha sido asignado para dar la charla en los siguientes eventos. <br>Por favor descargue el archivo adjunto e impórtelo a su calendario para conocer toda la información</p><br><p>Por favor descargue aqui la <a href='https://dev.traing.co/presencial_v2/public/docs/guia-facilitador.docx' target='_blank'>guía</a> para el uso de la plataforma</p>"
                             ]
                         ],
                         "attachments" => [

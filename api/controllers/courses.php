@@ -355,7 +355,6 @@ if(isset($_GET['action'])){
 
             $temas = explode(",",$_POST['contenidos-ids']);
             $errores = array();
-            $courses_materials_file_data = array();
             $temas_data = array();
             
             foreach($temas as $tema){
@@ -482,8 +481,8 @@ if(isset($_GET['action'])){
 
                 if(count($errores)==0){
                     $courses_materials_file_data[$courses_materials_ind] = array(
-                        'id'=>$id,
-                        'folder'=>$id,
+                        'id'=>(int)$id,
+                        'folder'=>(int)$id,
                         'temas'=>$temas_data
                     );
                         

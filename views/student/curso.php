@@ -1,5 +1,6 @@
 <?php 
 require('../../api/env.php');
+require('../../api/session_admin.php');
 
 if(!isset($_GET['courseid'])){
     //exit("sesion invalida ".$_SESSION['document'].'-'.$_SESSION['user_id'].'-'.$_SESSION['name'].'-'.$_SESSION['document'].'-'.$_SESSION['course_id']);

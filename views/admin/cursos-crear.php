@@ -450,7 +450,7 @@ if(!$valid_session){
             if(sel.value=='horas'){
                 getE('tiempo-lab').innerHTML = 'Tiempo (1-12)'
             }else{
-                getE('tiempo-lab').innerHTML = 'Tiempo (1-59)'
+                getE('tiempo-lab').innerHTML = 'Tiempo (1-99)'
             }
         }
 

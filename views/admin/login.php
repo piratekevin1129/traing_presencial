@@ -84,7 +84,7 @@ if($valid_session){
                         </div>
                         <div class="login-row-form-body">
                             <div class="login-row-form-input">
-                                <input id="usuario-txt" type="text" placeholder="Cédula *" maxlength="20" autocomplete="off" />
+                                <input id="usuario-txt" type="text" placeholder="Usuario *" maxlength="20" autocomplete="off" />
                             </div>
                             <div class="login-row-form-input">
                                 <input id="password-txt" type="password" placeholder="Contraseña *" maxlength="20" autocomplete="off" />

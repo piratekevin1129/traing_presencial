@@ -101,7 +101,7 @@ $menu = array(
         if($_SESSION['role']=='admin'){
             $render_item = true;
         }else{
-            if($menu[$i]['id']==2){
+            if($menu[$i]['id']==2||$menu[$i]['id']==6){
                 $render_item = true;
             }
         }
@@ -126,6 +126,8 @@ $menu = array(
                             $render_subitem = true;
                         }else{
                             if($menu[$i]['id']==2&&$menu[$i]['items'][$j]['id']==1){
+                                $render_subitem = true;
+                            }else if($menu[$i]['id']==6&&$menu[$i]['items'][$j]['id']==1){
                                 $render_subitem = true;
                             }
                         }
